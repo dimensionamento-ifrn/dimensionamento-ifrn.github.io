@@ -100,7 +100,12 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .plist{display:grid;gap:10px}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 16px}
 .prow .pn b{display:block}.prow .pn span{font-size:12.5px;color:var(--fg-2)}
-.prow button{padding:8px 14px;font-size:13px}
+.prow button,.btnl{padding:8px 14px;font-size:13px}
+.btnl{font-weight:700;border-radius:999px;background:var(--soft-2);color:var(--fg);text-decoration:none;display:inline-block}
+select{font:inherit;font-weight:600;color:var(--fg);background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;max-width:560px}
+.sec.pick{margin:0 0 18px;padding:18px 24px}
+.hint{font-size:12.5px;color:var(--fg-3);margin:6px 0 0}
+.mvh{font-size:15px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
 .resp{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:-4px;white-space:pre-wrap;font-size:14px}
 .resp h4{margin:10px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3)}
 .resp h4:first-child{margin-top:0}
@@ -126,7 +131,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const LV=["C","D","E"];const sum=o=>LV.reduce((a,l)=>a+(+o?.[l]||0),0);
 const pct=(x,r)=>r?Math.round(x/r*100)+"%":"–";
 const fmtD=d=>d?new Date(d).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"";
-const qs=new URLSearchParams(location.search);const TOKEN=(qs.get("c")||"").trim();
+const qs=new URLSearchParams(location.search);const TOKEN=(qs.get("c")||"").trim();let REF=(qs.get("u")||"").trim();let UNITS=[];
 let F=null,saveT=null,saving=false;
 
 function heroHTML(title,sub,unitLab,unitName,unitSub){
@@ -158,14 +163,41 @@ function setoresHTML(d){
   <p class="lead">Não há parâmetro de quantidade de servidores por setor da Reitoria. Por isso, o quadro mostra quanto cada setor representa do total de servidores TAE lotados na Reitoria (<b>${T}</b>).</p>
   <div class="scroll"><table class="tbl"><thead><tr><th>Setor</th><th style="text-align:right">Servidores</th><th style="text-align:right">% da Reitoria</th><th class="hide-m"></th></tr></thead><tbody>
   ${c.setores.map(row).join("")}
-  <tr class="tot"><td>Setores sistêmicos</td><td class="num">${st}</td><td class="num">${pct(st,T)}</td><td class="hide-m"></td></tr>
-  <tr class="sep"><td colspan="4">Demais lotados na Reitoria</td></tr>
-  ${c.outros.map(row).join("")}
+  ${st!==T?`<tr class="tot"><td>Setores sistêmicos</td><td class="num">${st}</td><td class="num">${pct(st,T)}</td><td class="hide-m"></td></tr>`:""}
+  ${(c.outros||[]).length?`<tr class="sep"><td colspan="4">Demais lotados na Reitoria</td></tr>${c.outros.map(row).join("")}`:""}
   <tr class="tot"><td>Total lotado na Reitoria</td><td class="num">${T}</td><td class="num">100%</td><td class="hide-m"></td></tr></tbody></table></div>
   <div class="note">Fonte: ${esc(c.fonte)}. Cada servidor é contado no setor sistêmico ao qual seu setor SUAP está vinculado, incluindo as coordenações e diretorias subordinadas.</div></section>`;
 }
+const UNOME=c=>c==="RE"?"Reitoria":c==="OUTRO"?"Outro órgão":(UNITS.find(u=>u.ref===c)?.nome||c).replace(/^Campus /,"");
+function movHTML(d,n){
+  const m=d.mov;if(!m)return "";const fo=m.fora||[],aq=m.aqui||[];
+  const tb=(rows,lab)=>rows.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Servidor</th><th>Cargo</th><th>${lab}</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.nome)}</b></td><td>${esc(x.cargo)}</td><td>${esc(UNOME(x.outra))}${x.setor?`<div class="nm">${esc(x.setor)}</div>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="nm" style="margin:0">Nenhum servidor nesta situação.</p>`;
+  const quem=m.unidade==="RE"?"na Reitoria":"no campus";
+  return `<section class="sec"><div class="sh"><span class="n">${n}</span><h2>Servidores em exercício em outra unidade</h2></div>
+  <p class="lead">Os números acima contam a <b>lotação</b>. Aqui estão os servidores que são lotados ${quem}, mas trabalham em outra unidade, e os lotados em outras unidades que trabalham ${quem}.</p>
+  <h3 class="mvh">Lotados ${quem}, em exercício em outra unidade <span class="chip ${fo.length?"warn":"mute"}">${fo.length}</span></h3>${tb(fo,"Em exercício em")}
+  <h3 class="mvh">Em exercício ${quem}, lotados em outra unidade <span class="chip ${aq.length?"ok":"mute"}">${aq.length}</span></h3>${tb(aq,"Lotado em")}
+  <div class="note">Fonte: SUAP, servidores técnico-administrativos ativos (01/12/2026). O local de exercício é o setor SUAP do servidor; cessões e requisições a outros órgãos aparecem como “Outro órgão”.</div></section>`;
+}
 function respondenteHTML(r){
-  return `<div class="two"><div><label class="f" for="fNome">Responsável pelo preenchimento</label><input type="text" id="fNome" maxlength="200" autocomplete="name" value="${esc(r?.respondente||"")}"></div><div><label class="f" for="fFunc">Cargo ou função</label><input type="text" id="fFunc" maxlength="200" value="${esc(r?.funcao||"")}"></div></div>`;
+  const pre=!r&&F.chefe;
+  return `<div class="two"><div><label class="f" for="fNome">Responsável pelo preenchimento</label><input type="text" id="fNome" maxlength="200" autocomplete="name" value="${esc(r?.respondente||F.chefe||"")}"></div><div><label class="f" for="fFunc">Cargo ou função</label><input type="text" id="fFunc" maxlength="200" value="${esc(r?.funcao||F.chefe_funcao||"")}"></div></div>${pre?`<p class="hint">Preenchido com o dirigente registrado no SUAP. Se outra pessoa estiver respondendo, altere o nome e a função.</p>`:""}`;
+}
+function pickerHTML(){
+  const opt=t=>UNITS.filter(u=>u.tipo===t).map(u=>`<option value="${esc(u.ref)}"${u.ref===REF?" selected":""}>${esc(u.nome)}</option>`).join("");
+  return `<section class="sec pick"><label class="f" for="selU" style="margin-top:0">Unidade ou setor que está respondendo</label><select id="selU"><option value="">Selecione…</option><optgroup label="Campi">${opt("campus")}</optgroup><optgroup label="Setores sistêmicos da Reitoria">${opt("setor")}</optgroup></select></section>`;
+}
+function bindPicker(){const s=$("#selU");if(s)s.onchange=()=>abrir(s.value)}
+async function abrir(ref){
+  REF=ref;const u=new URL(location.href);u.searchParams.delete("c");if(ref)u.searchParams.set("u",ref);else u.searchParams.delete("u");history.replaceState(null,"",u);
+  if(!ref){inicio();return}
+  app.innerHTML=pickerHTML()+`<div class="center"><p>Carregando…</p></div>`;bindPicker();
+  const {data,error}=await sb.rpc("form_get_ref",{p_ref:ref});
+  if(error||!data||data.erro){app.innerHTML=pickerHTML()+`<div class="err">Não foi possível carregar os dados desta unidade. Tente de novo em instantes.</div>`;bindPicker();return}
+  F=data;document.title=`${data.nome} – Consulta aos gestores`;render();window.scrollTo({top:0});
+}
+function inicio(){
+  app.innerHTML=heroHTML("Consulta aos gestores","Diretores-Gerais dos campi e dirigentes dos setores sistêmicos da Reitoria: selecione a sua unidade para ver a situação atual da força de trabalho e registrar as informações para a comissão de distribuição dos cargos.","Dúvidas","DIDEPE","didepe@ifrn.edu.br")+pickerHTML().replace('class="sec pick"','class="sec pick" style="margin-top:18px"');bindPicker();
 }
 function actsHTML(r){
   const st=r?.situacao==="enviado"?`<span class="chip ok">Enviado em ${fmtD(r.enviado_em)}</span>`:r?`<span class="chip mute">Rascunho salvo ${fmtD(r.atualizado_em)}</span>`:`<span class="chip mute">Ainda não salvo</span>`;
@@ -174,18 +206,20 @@ function actsHTML(r){
 function render(){
   const d=F,r=d.resposta,v=r?.dados||{};
   if(d.tipo==="campus"){
-    app.innerHTML=heroHTML("Consulta aos Diretores-Gerais","Confira a situação atual da força de trabalho do seu campus e registre demandas ou situações excepcionais que a comissão deve considerar na proposta de distribuição dos cargos de Técnico em Educação e de Analista em Educação.","Unidade",d.nome,d.tipologia.nome)
+    app.innerHTML=(UNITS.length?pickerHTML():"")+heroHTML("Consulta aos Diretores-Gerais","Confira a situação atual da força de trabalho do seu campus e registre demandas ou situações excepcionais que a comissão deve considerar na proposta de distribuição dos cargos de Técnico em Educação e de Analista em Educação.","Unidade",d.nome,d.tipologia.nome)
     +situacaoHTML(d,"Situação atual da força de trabalho")
-    +`<section class="sec"><div class="sh"><span class="n">2</span><h2>Demandas e situações excepcionais</h2></div>
+    +movHTML(d,2)
+    +`<section class="sec"><div class="sh"><span class="n">${d.mov?3:2}</span><h2>Demandas e situações excepcionais</h2></div>
     <p class="lead">Use este espaço para apresentar à comissão o que os números não mostram: setores descobertos, ofertas educativas com necessidade específica, afastamentos e cessões que afetam a unidade, cargos prioritários e outras situações excepcionais.</p>
     <label class="f" for="fDem">Demandas e situações excepcionais<small>Descreva cada situação e, se possível, o impacto para a unidade.</small></label><textarea id="fDem" maxlength="8000" style="min-height:220px">${esc(v.demandas||"")}</textarea><div class="cnt" data-for="fDem"></div>
     <label class="f" for="fCar">Cargos prioritários para a unidade<small>Opcional. Indique os cargos que mais fazem falta, em ordem de prioridade.</small></label><textarea id="fCar" maxlength="3000" style="min-height:110px">${esc(v.cargos||"")}</textarea>
     ${respondenteHTML(r)}${actsHTML(r)}</section>`;
   }else{
-    app.innerHTML=heroHTML("Consulta aos setores sistêmicos da Reitoria","Confira a situação da força de trabalho da Reitoria e a participação do seu setor no total de servidores, e registre a necessidade de servidores para a comissão de distribuição dos cargos.","Setor",d.nome,"Reitoria")
+    app.innerHTML=(UNITS.length?pickerHTML():"")+heroHTML("Consulta aos setores sistêmicos da Reitoria","Confira a situação da força de trabalho da Reitoria e a participação do seu setor no total de servidores, e registre a necessidade de servidores para a comissão de distribuição dos cargos.","Setor",d.nome,"Reitoria")
     +situacaoHTML(d,"Situação atual da Reitoria")
     +setoresHTML(d)
-    +`<section class="sec"><div class="sh"><span class="n">3</span><h2>Necessidade de servidores do setor</h2></div>
+    +movHTML(d,3)
+    +`<section class="sec"><div class="sh"><span class="n">${d.mov?4:3}</span><h2>Necessidade de servidores do setor</h2></div>
     <p class="lead">Informe quantos servidores a mais o setor precisaria, por nível de classificação, e justifique. Os níveis seguem o PCCTAE: C (fundamental/médio), D (médio/técnico) e E (superior).</p>
     <div class="needs">${LV.map(l=>`<div class="need"><span class="dot ${l}" aria-hidden="true">${l}</span><label for="fN${l}">Nível ${l}</label><input type="number" id="fN${l}" min="0" max="99" step="1" inputmode="numeric" value="${v.necessidade?.[l]??""}" placeholder="0"></div>`).join("")}</div>
     <label class="f" for="fCar">Cargos necessários<small>Quais cargos e para quais coordenações ou atividades.</small></label><textarea id="fCar" maxlength="4000" style="min-height:120px">${esc(v.cargos||"")}</textarea>
@@ -194,7 +228,7 @@ function render(){
     ${respondenteHTML(r)}${actsHTML(r)}</section>`;
   }
   app.querySelectorAll("textarea,input").forEach(el=>el.addEventListener("input",()=>{counts();clearTimeout(saveT);saveT=setTimeout(()=>save(false,true),2500)}));
-  $("#bSave").onclick=()=>save(false);$("#bSend").onclick=()=>save(true);counts();
+  $("#bSave").onclick=()=>save(false);$("#bSend").onclick=()=>save(true);counts();bindPicker();
 }
 function counts(){document.querySelectorAll(".cnt").forEach(c=>{const t=document.getElementById(c.dataset.for);c.textContent=`${t.value.length} de ${t.maxLength} caracteres`})}
 function collect(){
@@ -211,7 +245,7 @@ async function save(enviar,auto){
     if(vazio){msg.innerHTML=`<div class="err">${F.tipo==="campus"?"Preencha as demandas ou os cargos prioritários antes de enviar.":"Informe a necessidade, os cargos ou a justificativa antes de enviar."}</div>`;return}
   }
   saving=true;$("#bSave").disabled=$("#bSend").disabled=true;$("#stat").innerHTML=`<span class="chip mute">Salvando…</span>`;
-  const {data,error}=await sb.rpc("form_save",{p_token:TOKEN,p_respondente:g2("fNome"),p_funcao:g2("fFunc"),p_dados:d,p_enviar:!!enviar});
+  const {data,error}=REF?await sb.rpc("form_save_ref",{p_ref:REF,p_respondente:g2("fNome"),p_funcao:g2("fFunc"),p_dados:d,p_enviar:!!enviar}):await sb.rpc("form_save",{p_token:TOKEN,p_respondente:g2("fNome"),p_funcao:g2("fFunc"),p_dados:d,p_enviar:!!enviar});
   saving=false;$("#bSave").disabled=$("#bSend").disabled=false;
   if(error||data?.erro){$("#stat").innerHTML=`<span class="chip bad">Não foi possível salvar</span>`;msg.innerHTML=`<div class="err">Não foi possível salvar agora. Verifique a conexão e tente de novo.${error?" ("+esc(error.message)+")":""}</div>`;return}
   const prev=F.resposta||{};F.resposta={respondente:g2("fNome"),funcao:g2("fFunc"),dados:d,situacao:enviar?"enviado":(prev.situacao||"rascunho"),enviado_em:enviar?data.atualizado_em:prev.enviado_em,atualizado_em:data.atualizado_em};
@@ -233,22 +267,22 @@ async function painel(){
   const RM=Object.fromEntries((R||[]).map(r=>[r.token,r]));const base=location.origin+location.pathname;
   const grp=(tipo,tit)=>{const ls=L.filter(l=>l.tipo===tipo);const env=ls.filter(l=>RM[l.token]?.situacao==="enviado").length;
     return `<section class="sec"><div class="sh"><h2>${tit}</h2><span class="chip ${env===ls.length?"ok":"mute"}">${env} de ${ls.length} enviadas</span></div><div class="plist">${ls.map(l=>{const r=RM[l.token];const st=r?.situacao==="enviado"?`<span class="chip ok">Enviado ${fmtD(r.enviado_em)}</span>`:r?`<span class="chip warn">Rascunho ${fmtD(r.atualizado_em)}</span>`:`<span class="chip mute">Sem resposta</span>`;
-      return `<div class="prow"><div class="pn"><b>${esc(l.nome)}</b><span>${r?.respondente?esc(r.respondente)+(r.funcao?" · "+esc(r.funcao):""):"–"}</span></div>${st}<div style="display:flex;gap:6px"><button data-copy="${esc(base+"?c="+l.token)}">Copiar link</button>${r?`<button class="ghost" data-ver="${esc(l.token)}">Ver</button>`:""}</div></div><div id="v-${esc(l.token)}" hidden></div>`}).join("")}</div></section>`};
-  app.innerHTML=heroHTML("Painel de respostas","Links individuais para envio aos gestores e acompanhamento das respostas. Cada link dá acesso apenas ao formulário da respectiva unidade ou setor.","Consulta","Gestores do IFRN",`${(R||[]).filter(r=>r.situacao==="enviado").length} respostas enviadas`)
-   +`<div class="acts"><button class="ghost" id="bCsv">Baixar respostas (CSV)</button><button class="ghost" id="bOut">Sair</button></div>`+grp("campus","Campi")+grp("setor","Setores sistêmicos da Reitoria");
-  app.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copiado"}catch{prompt("Copie o link:",b.dataset.copy)}setTimeout(()=>b.textContent="Copiar link",1600)});
+      return `<div class="prow"><div class="pn"><b>${esc(l.nome)}</b><span>${r?.respondente?esc(r.respondente)+(r.funcao?" · "+esc(r.funcao):""):"–"}</span></div>${st}<div style="display:flex;gap:6px"><a class="btnl" href="${esc(base+"?u="+encodeURIComponent(l.ref))}" target="_blank" rel="noopener">Abrir</a>${r?`<button class="ghost" data-ver="${esc(l.token)}">Ver</button>`:""}</div></div><div id="v-${esc(l.token)}" hidden></div>`}).join("")}</div></section>`};
+  app.innerHTML=heroHTML("Painel de respostas","Acompanhamento das respostas dos Diretores-Gerais e dos setores sistêmicos da Reitoria. O mesmo link serve a todos: cada gestor seleciona a sua unidade.","Consulta","Gestores do IFRN",`${(R||[]).filter(r=>r.situacao==="enviado").length} respostas enviadas`)
+   +`<div class="acts"><button data-copy="${esc(base)}">Copiar link do formulário</button><button class="ghost" id="bCsv">Baixar respostas (CSV)</button><button class="ghost" id="bOut">Sair</button></div>`+grp("campus","Campi")+grp("setor","Setores sistêmicos da Reitoria");
+  app.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copiado"}catch{prompt("Copie o link:",b.dataset.copy)}const o=b.textContent;setTimeout(()=>b.textContent=o,1600)});
   app.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{const box=document.getElementById("v-"+b.dataset.ver);if(!box.hidden){box.hidden=true;return}const r=RM[b.dataset.ver],v=r.dados||{};
     box.innerHTML=`<div class="resp">${r.tipo==="setor"?`<h4>Necessidade</h4>${LV.map(l=>`Nível ${l}: ${v.necessidade?.[l]||0}`).join(" · ")}<h4>Cargos necessários</h4>${esc(v.cargos||"–")}<h4>Justificativa</h4>${esc(v.justificativa||"–")}<h4>Situações excepcionais</h4>${esc(v.demandas||"–")}`:`<h4>Demandas e situações excepcionais</h4>${esc(v.demandas||"–")}<h4>Cargos prioritários</h4>${esc(v.cargos||"–")}`}</div>`;box.hidden=false});
   $("#bOut").onclick=async()=>{await sb.auth.signOut();painel()};
   $("#bCsv").onclick=()=>{const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';const rows=[["Tipo","Unidade/Setor","Situação","Enviado em","Responsável","Função","Necessidade C","Necessidade D","Necessidade E","Demandas/Situações excepcionais","Cargos","Justificativa","Link"]];
-    L.forEach(l=>{const r=RM[l.token],v=r?.dados||{};rows.push([l.tipo==="campus"?"Campus":"Setor da Reitoria",l.nome,r?.situacao||"sem resposta",fmtD(r?.enviado_em),r?.respondente,r?.funcao,v.necessidade?.C??"",v.necessidade?.D??"",v.necessidade?.E??"",v.demandas,v.cargos,v.justificativa,base+"?c="+l.token])});
+    L.forEach(l=>{const r=RM[l.token],v=r?.dados||{};rows.push([l.tipo==="campus"?"Campus":"Setor da Reitoria",l.nome,r?.situacao||"sem resposta",fmtD(r?.enviado_em),r?.respondente,r?.funcao,v.necessidade?.C??"",v.necessidade?.D??"",v.necessidade?.E??"",v.demandas,v.cargos,v.justificativa,base+"?u="+l.ref])});
     const blob=new Blob(["﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="respostas-consulta-gestores.csv";a.click()};
 }
 
 /* ---------- início ---------- */
 (async()=>{
   if(qs.has("painel")){painel();return}
-  if(!TOKEN){app.innerHTML=heroHTML("Consulta aos gestores","Este formulário é acessado por um link individual, enviado pela DIDEPE a cada Diretor-Geral de campus e a cada dirigente de setor sistêmico da Reitoria.","Acesso","Link individual","Solicite à DIDEPE");return}
+  if(!TOKEN){const {data,error}=await sb.rpc("form_unidades");if(error||!Array.isArray(data)){app.innerHTML=`<div class="err">Não foi possível carregar a lista de unidades. Verifique a conexão e recarregue a página.</div>`;return}UNITS=data;if(REF&&UNITS.some(u=>u.ref===REF))abrir(REF);else inicio();return}
   const {data,error}=await sb.rpc("form_get",{p_token:TOKEN});
   if(error||!data||data.erro){app.innerHTML=heroHTML("Link não encontrado","Confira se o endereço foi copiado inteiro. Se o problema continuar, solicite um novo link à DIDEPE pelo e-mail didepe@ifrn.edu.br.","Acesso","Link inválido","");return}
   F=data;document.title=`${data.nome} – Consulta aos gestores`;render();
