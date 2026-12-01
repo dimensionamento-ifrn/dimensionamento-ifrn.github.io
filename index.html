@@ -1015,7 +1015,7 @@ function cpDetail(u){
   const d=S.desej[u.id];const t=tipOf(u);const ref=t?t.ref:{C:0,D:0,E:0};const nw=cpNow(u);const lv=cpLv(d);
   const peers=groups().find(g=>g.units.some(x=>x.id===u.id))?.units||S.base.unidades;const ix=peers.findIndex(x=>x.id===u.id);const prv=peers[ix-1],nxt=peers[ix+1];
   const when=d?.importadoEm?new Date(d.importadoEm).toLocaleDateString("pt-BR"):"";
-  let h=`<div class="defnav"><button class="ghost" data-act="cpOpen" data-id="">← Todas as propostas</button><div class="row">${prv?`<button class="ghost" data-act="cpOpen" data-id="${esc(prv.id)}">‹ ${esc(prv.nome)}</button>`:""}${nxt?`<button class="ghost" data-act="cpOpen" data-id="${esc(nxt.id)}">${esc(nxt.nome)} ›</button>`:""}</div></div>`;
+  let h=`<div class="defnav"><button data-act="cpOpen" data-id="">← Voltar para todas as propostas</button><div class="row">${prv?`<button class="ghost" data-act="cpOpen" data-id="${esc(prv.id)}">‹ ${esc(prv.nome)}</button>`:""}${nxt?`<button class="ghost" data-act="cpOpen" data-id="${esc(nxt.id)}">${esc(nxt.nome)} ›</button>`:""}</div></div>`;
   h+=`<div class="card"><div class="card-h" style="margin:0"><div style="min-width:0"><div class="eyebrow">Proposta de dimensionamento do campus · ${esc(t?.nome||"sem tipologia")}</div><h2>${esc(u.nome)}</h2><div class="muted">${d?`${esc(d.arquivo||"Cadastro manual")}${when?" · registrada em "+when:""} · ${d.linhas.length} cargos`:"O campus ainda não enviou sua proposta."}</div></div>
   <div class="row">${d?`<button data-act="cEdit" data-id="${esc(u.id)}">Editar dados</button>`:""}<label class="filebtn"><input type="file" id="fCd-${esc(u.id)}" accept=".pdf,.xlsx,.xls,.csv" data-act="fCampus" data-id="${esc(u.id)}">${d?"Substituir arquivo":"Enviar PDF"}</label>${d?"":`<button class="ghost" data-act="cManual" data-id="${esc(u.id)}">Digitar</button>`}</div></div>
   <div class="where">Esta é a proposta <b>como o campus a apresentou</b>. Ela será comparada com as de outros campi da mesma tipologia e considerada na definição dos cargos, podendo ser alinhada após a conclusão dos trabalhos de dimensionamento ou em diálogo com os gestores do campus.</div></div>`;
@@ -1031,6 +1031,7 @@ function cpDetail(u){
     h+=`<div class="lvblock"><div class="lvhead">${l?`<span class="lvdot lv-${l}">${l}</span> Nível ${l}`:"Nível não identificado"}<span class="muted">propõe <b>${s("desejado")}</b> · tem hoje ${s("atual")} · vagas ${s("exist")} · diferença <b class="${dd>0?"warnt":dd<0?"okt":""}">${dd>0?"+":""}${dd}</b></span></div>
     <div class="cmp"><table class="cpd"><thead><tr><th>Cargo</th><th>Tem hoje</th><th>Vagas exist.</th><th>Campus propõe</th><th>Diferença</th><th>Setores / observação</th></tr></thead><tbody>${rs.map(r=>{const df=(r.desejado??0)-r.atual-r.exist;return `<tr class="${r.desejado===null?"nop":""}"><td>${r.est?'<span class="star" title="Cargo estratégico">★</span> ':""}${esc(r.cargo)}${r.desejado===null?' <span class="chip mute">não consta na proposta</span>':""}</td><td>${r.atual||"–"}</td><td>${r.exist||"–"}</td><td><b>${r.desejado??"–"}</b></td><td class="${df>0?"warnt":df<0?"okt":""}"><b>${df>0?"+":""}${df}</b></td><td class="obs">${esc(r.set||"")}</td></tr>`}).join("")}</tbody></table></div></div>`}
   h+=`<div class="muted small" style="margin-top:8px">Diferença positiva: o campus pede mais servidores do que tem no cargo. Negativa: tem mais do que pede (possível excedente).</div></div>`;
+  h+=`<div class="row" style="justify-content:space-between;margin-top:14px"><button data-act="cpOpen" data-id="">← Voltar para todas as propostas</button>${nxt?`<button class="pri" data-act="cpOpen" data-id="${esc(nxt.id)}">Próximo: ${esc(nxt.nome)} ›</button>`:""}</div>`;
   return h;
 }
 function viewCampiEnv(){
@@ -1086,7 +1087,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.go){if(b.dataset.go==="campi")S.cpUnit=null;S.tab=b.dataset.go;S.confirm=null;render();window.scrollTo(0,0);return}
   if(b.dataset.mod){S.tab={home:"inicio",dim:"prontas",cps:"campi",car:"definir",cad:"cadastros"}[b.dataset.mod];if(b.dataset.mod==="cps")S.cpUnit=null;save("dim2.tab",S.tab);S.confirm=null;render();return}
-  if(b.dataset.tab){S.tab=b.dataset.tab;save("dim2.tab",S.tab);S.confirm=null;render();return}
+  if(b.dataset.tab){if(b.dataset.tab==="campi")S.cpUnit=null;S.tab=b.dataset.tab;save("dim2.tab",S.tab);S.confirm=null;render();return}
   if(b.id==="btnPan"){S.pan=!S.pan;save("dim.pan",S.pan?"1":"0");render();return}
   const a=b.dataset.act;if(!a)return;const id=b.dataset.id;const B=S.base;
   switch(a){
@@ -1236,7 +1237,7 @@ render();
 
 <script>
 /* aviso de nova versão publicada */
-(function(){const BUILD="2026-11-30-2300";let shown=false;
+(function(){const BUILD="2026-11-30-2310";let shown=false;
 async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD){shown=true;const d=document.createElement("div");d.className="newver";d.innerHTML='Há uma versão nova do sistema. <button type="button">Atualizar agora</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,5000);})();
 </script>
