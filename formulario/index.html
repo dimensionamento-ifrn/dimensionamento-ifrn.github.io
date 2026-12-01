@@ -218,7 +218,7 @@ async function abrir(ref){
   F=data;document.title=`${data.nome} – Consulta aos gestores`;render();window.scrollTo({top:0});
 }
 function inicio(){
-  app.innerHTML=heroHTML("Consulta aos gestores","Diretores-Gerais dos campi e dirigentes dos setores sistêmicos da Reitoria: selecione a sua unidade para ver a situação atual da força de trabalho e registrar as informações para a comissão de distribuição dos cargos.","Dúvidas","DIDEPE","didepe@ifrn.edu.br")+pickerHTML().replace('class="sec pick"','class="sec pick" style="margin-top:18px"');bindPicker();
+  app.innerHTML=heroHTML("Consulta aos gestores","Diretores-Gerais dos campi e dirigentes dos setores sistêmicos da Reitoria: selecione a sua unidade para ver a situação atual da força de trabalho e registrar as informações para a comissão de distribuição dos cargos.","Prazo para envio","3 de dezembro","até as 23h59 · dúvidas: didepe@ifrn.edu.br")+pickerHTML().replace('class="sec pick"','class="sec pick" style="margin-top:18px"');bindPicker();
 }
 function actsHTML(r){
   const st=r?.situacao==="enviado"?`<span class="chip ok">Enviado em ${fmtD(r.enviado_em)}</span>`:r?`<span class="chip mute">Rascunho salvo ${fmtD(r.atualizado_em)}</span>`:`<span class="chip mute">Ainda não salvo</span>`;
@@ -231,7 +231,7 @@ function render(){
     +situacaoHTML(d,"Situação atual da força de trabalho")
     +movHTML(d,2)
     +`<section class="sec"><div class="sh"><span class="n">${d.mov?3:2}</span><h2>Demandas e situações excepcionais</h2></div>
-    <p class="lead">Use este espaço para apresentar à comissão o que os números não mostram: setores descobertos, ofertas educativas com necessidade específica, afastamentos e cessões que afetam a unidade, cargos prioritários e outras situações excepcionais.</p>
+    <p class="lead"><b>Prazo para envio: até as 23h59 de 3 de dezembro de 2026.</b> Use este espaço para apresentar à comissão o que os números não mostram: setores descobertos, ofertas educativas com necessidade específica, afastamentos e cessões que afetam a unidade, cargos prioritários e outras situações excepcionais.</p>
     <label class="f" for="fDem">Demandas e situações excepcionais<small>Descreva cada situação e, se possível, o impacto para a unidade.</small></label><textarea id="fDem" maxlength="8000" style="min-height:220px">${esc(v.demandas||"")}</textarea><div class="cnt" data-for="fDem"></div>
     <label class="f" for="fCar">Cargos prioritários para a unidade<small>Opcional. Indique os cargos que mais fazem falta, em ordem de prioridade.</small></label><textarea id="fCar" maxlength="3000" style="min-height:110px">${esc(v.cargos||"")}</textarea>
     ${respondenteHTML(r)}${actsHTML(r)}</section>`;
@@ -242,7 +242,7 @@ function render(){
     +equipeHTML(d,3)
     +movHTML(d,d.equipe?.linhas?.length?4:3)
     +`<section class="sec"><div class="sh"><span class="n">${3+(d.equipe?.linhas?.length?1:0)+(d.mov?1:0)}</span><h2>Necessidade de servidores do setor</h2></div>
-    <p class="lead">Informe quantos servidores a mais o setor precisaria, por nível de classificação, e justifique. Os níveis seguem o PCCTAE: C (fundamental/médio), D (médio/técnico) e E (superior).</p>
+    <p class="lead"><b>Prazo para envio: até as 23h59 de 3 de dezembro de 2026.</b> Informe quantos servidores a mais o setor precisaria, por nível de classificação, e justifique. Os níveis seguem o PCCTAE: C (fundamental/médio), D (médio/técnico) e E (superior).</p>
     <div class="needs">${LV.map(l=>`<div class="need"><span class="dot ${l}" aria-hidden="true">${l}</span><label for="fN${l}">Nível ${l}</label><input type="number" id="fN${l}" min="0" max="99" step="1" inputmode="numeric" value="${v.necessidade?.[l]??""}" placeholder="0"></div>`).join("")}</div>
     <label class="f" for="fCar">Cargos necessários<small>Quais cargos e para quais coordenações ou atividades.</small></label><textarea id="fCar" maxlength="4000" style="min-height:120px">${esc(v.cargos||"")}</textarea>
     <label class="f" for="fJus">Justificativa<small>Atividades descobertas, aumento de demanda, novas atribuições sistêmicas, apoio prestado aos campi.</small></label><textarea id="fJus" maxlength="8000">${esc(v.justificativa||"")}</textarea><div class="cnt" data-for="fJus"></div>
