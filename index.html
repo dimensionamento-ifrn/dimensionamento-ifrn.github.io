@@ -55,7 +55,9 @@ select,input[type=text],input[type=number],input[type=password]{background:var(-
 select:hover,input[type=text]:hover,input[type=number]:hover{border-color:var(--line)}
 input[type=number]{width:70px;text-align:center}
 input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
-.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center;margin-bottom:16px}.top .tools{display:flex;gap:8px;align-items:center}.top .nav{grid-column:1/-1;justify-self:start}
+.dcard .acts{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}.dcard .acts .pri{grid-column:1/-1}.dcard .acts button{width:100%;justify-content:center}
+@media (max-width:600px){.top .tools{grid-column:1/-1}}
 .brand{display:flex;gap:14px;align-items:center}
 .logo{width:44px;height:44px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:var(--accent-fg);font-weight:800;font-size:15px}
 .ifrn{display:flex;align-items:center;gap:10px;flex:none}.ifsym{height:44px;width:auto;flex:none}.ifname{display:flex;flex-direction:column;line-height:1.08;font-family:"Open Sans",Inter,system-ui,sans-serif;color:var(--fg)}.ifname b{font-size:15px;font-weight:800;letter-spacing:.01em}.ifname span{font-size:13px;font-weight:400;color:var(--fg-2)}
@@ -318,7 +320,7 @@ table.plain input.n{width:60px}
 .clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px}
 @media (max-width:860px){.clist{grid-template-columns:1fr}}
 .urow>*,.ucard>*,.card>*,.kpi,.pcard>*{min-width:0}
-@media (max-width:860px){.urow{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.steppers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stp{justify-content:space-between;padding:3px}.stp input{width:26px}.stp button{width:28px;height:28px}.stp .lvdot{width:20px;height:20px;font-size:10px}.ustat label{white-space:nowrap}.top{flex-direction:column;align-items:stretch}.top>.row{justify-content:space-between}.nav{border-radius:18px;width:100%}.nav button{flex:1;padding:8px 10px;font-size:13px}.card{padding:16px;border-radius:18px}.kpi{min-height:0;padding:12px 14px}.kpi .big{font-size:24px}.grp-h{flex-direction:column;gap:2px}.cline{grid-template-columns:minmax(0,1fr) 56px 60px}.mini b{font-size:16px}.namebox{font-size:17px}h1{font-size:20px}.uchip{padding:5px 6px 5px 12px;font-size:12.5px}.qhead{padding:10px 14px}.filebtn{justify-content:center}}
+@media (max-width:860px){.urow{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}.steppers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stp{justify-content:space-between;padding:3px}.stp input{width:26px}.stp button{width:28px;height:28px}.stp .lvdot{width:20px;height:20px;font-size:10px}.ustat label{white-space:nowrap}.nav{border-radius:18px;width:100%}.nav button{flex:1;padding:8px 10px;font-size:13px}.card{padding:16px;border-radius:18px}.kpi{min-height:0;padding:12px 14px}.kpi .big{font-size:24px}.grp-h{flex-direction:column;gap:2px}.cline{grid-template-columns:minmax(0,1fr) 56px 60px}.mini b{font-size:16px}.namebox{font-size:17px}h1{font-size:20px}.uchip{padding:5px 6px 5px 12px;font-size:12.5px}.qhead{padding:10px 14px}.filebtn{justify-content:center}}
 @media (max-width:340px){.steppers{grid-template-columns:minmax(0,1fr)}.stp{max-width:180px}}
 @media (max-width:420px){.stp button{width:26px;height:26px}.stp input{width:22px}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nav button{padding:8px 4px;font-size:12px;white-space:normal;line-height:1.2}.brand{align-items:flex-start}.logo{width:38px;height:38px;font-size:13px}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.kpi .sub{font-size:11.5px}}
 @media (max-width:860px){.ustat{flex-direction:row;align-items:center;justify-content:space-between}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.prow{grid-template-columns:110px minmax(0,1fr)}.prow .st,.prow .rcv{grid-column:1/-1;font-size:11px}.ucards{grid-template-columns:1fr}}
@@ -335,7 +337,7 @@ table.plain input.n{width:60px}
 <div id="app" hidden><div class="wrap">
   <header class="top">
     <div class="brand" data-home="1" style="cursor:pointer"><div class="ifrn" role="img" aria-label="Instituto Federal do Rio Grande do Norte"><svg class="ifsym" viewBox="0 0 41.1 55.6" aria-hidden="true"><circle cx="6.6" cy="6.6" r="6.6" fill="#c90c0f"/><rect x="14.5" y="0.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29.0" y="0.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29.0" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/></svg><div class="ifname"><b>INSTITUTO FEDERAL</b><span>Rio Grande do Norte</span></div></div><div class="bdiv" aria-hidden="true"></div><div class="btitle"><h1>Dimensionamento TAE</h1><div class="eyebrow">DIGPE · DIDEPE</div><div id="hdrMeta" hidden>Carregando dados…</div></div></div>
-    <div class="row">
+    <div class="tools"><button id="btnPan" aria-pressed="false">Panorama do IFRN</button><button class="ghost" data-act="logout">Sair</button></div>
       <nav class="nav" role="tablist" id="tabs">
         <button role="tab" data-mod="home">Início</button>
         <button role="tab" data-mod="dim">Quantitativos</button>
@@ -343,8 +345,6 @@ table.plain input.n{width:60px}
         <button role="tab" data-mod="car">Definição de cargos</button>
         <button role="tab" data-mod="cad">Cadastros</button>
       </nav>
-      <button id="btnPan" aria-pressed="false">Panorama do IFRN</button><button class="ghost" data-act="logout">Sair</button>
-    </div>
   </header>
   <nav class="subnav" id="subnav" aria-label="Seções"></nav>
   <div id="status"></div>
@@ -552,7 +552,7 @@ function viewProntas(){
     h+=`<article class="dcard ${cur?"cur":""}"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="min-width:0"><h3>${esc(p.nome)}</h3><div class="muted">Última alteração ${fmt(p.atualizadaEm)}</div></div>${cur?'<span class="chip warn">Aberta agora</span>':'<span class="chip mute">Rascunho</span>'}</div>
     <div><div class="dprog"><i style="width:${Math.min(100,pc)}%"></i></div><div class="small muted" style="margin-top:6px">${s.aloc} de ${rec} vagas distribuídas · saldo ${LV.map(l=>l+" "+s.pool.sd[l]).join(" · ")} · meta ${s.ok}/${s.meta}</div></div>
     ${S.confirm==="del:"+p.id?`<div class="toast" style="margin:0">Excluir este rascunho? <button class="danger" data-act="delYes" data-id="${esc(p.id)}">Excluir</button> <button class="ghost" data-act="cancel">Cancelar</button></div>`:""}
-    <div class="acts"><button class="pri" data-act="edit" data-id="${esc(p.id)}">${cur?"Voltar ao preenchimento":"Continuar preenchendo"}</button><button data-act="concluir" data-id="${esc(p.id)}">Concluir</button><button class="ghost danger" data-act="del" data-id="${esc(p.id)}">Excluir</button></div></article>`}
+    <div class="acts"><button class="pri" data-act="edit" data-id="${esc(p.id)}">Continuar preenchendo</button><button data-act="concluir" data-id="${esc(p.id)}">Concluir</button><button class="ghost danger" data-act="del" data-id="${esc(p.id)}">Excluir</button></div></article>`}
     h+=`</div>`}
   h+=`</section><section class="psec"><div class="psec-h"><h3>Concluídas</h3><span class="cnt">${list.length}</span></div>`;
   if(!list.length)h+=`<div class="muted psec-e">Nenhuma proposta concluída ainda.</div>`;
@@ -1238,7 +1238,7 @@ render();
 
 <script>
 /* aviso de nova versão publicada */
-(function(){const BUILD="2026-12-01-0815";let shown=false;
+(function(){const BUILD="2026-12-01-0830";let shown=false;
 async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD){shown=true;const d=document.createElement("div");d.className="newver";d.innerHTML='Há uma versão nova do sistema. <button type="button">Atualizar agora</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,5000);})();
 </script>
