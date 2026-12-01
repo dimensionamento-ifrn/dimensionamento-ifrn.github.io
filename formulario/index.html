@@ -251,6 +251,7 @@ function render(){
   }
   app.querySelectorAll("textarea,input").forEach(el=>el.addEventListener("input",()=>{counts();clearTimeout(saveT);saveT=setTimeout(()=>save(false,true),2500)}));
   $("#bSave").onclick=()=>save(false);$("#bSend").onclick=()=>save(true);counts();bindPicker();
+  if(ENC)encerrar();
 }
 function counts(){document.querySelectorAll(".cnt").forEach(c=>{const t=document.getElementById(c.dataset.for);c.textContent=`${t.value.length} de ${t.maxLength} caracteres`})}
 function collect(){
@@ -269,11 +270,19 @@ async function save(enviar,auto){
   saving=true;$("#bSave").disabled=$("#bSend").disabled=true;$("#stat").innerHTML=`<span class="chip mute">Salvando…</span>`;
   const {data,error}=REF?await sb.rpc("form_save_ref",{p_ref:REF,p_respondente:g2("fNome"),p_funcao:g2("fFunc"),p_dados:d,p_enviar:!!enviar}):await sb.rpc("form_save",{p_token:TOKEN,p_respondente:g2("fNome"),p_funcao:g2("fFunc"),p_dados:d,p_enviar:!!enviar});
   saving=false;$("#bSave").disabled=$("#bSend").disabled=false;
+  if(data?.erro==="prazo_encerrado"){ENC=true;encerrar();return}
   if(error||data?.erro){$("#stat").innerHTML=`<span class="chip bad">Não foi possível salvar</span>`;msg.innerHTML=`<div class="err">Não foi possível salvar agora. Verifique a conexão e tente de novo.${error?" ("+esc(error.message)+")":""}</div>`;return}
   const prev=F.resposta||{};F.resposta={respondente:g2("fNome"),funcao:g2("fFunc"),dados:d,situacao:enviar?"enviado":(prev.situacao||"rascunho"),enviado_em:enviar?data.atualizado_em:prev.enviado_em,atualizado_em:data.atualizado_em};
   $("#stat").innerHTML=F.resposta.situacao==="enviado"?`<span class="chip ok">Enviado em ${fmtD(F.resposta.enviado_em)}</span>${enviar?"":` <span class="chip mute">alterações salvas ${fmtD(data.atualizado_em)}</span>`}`:`<span class="chip mute">Rascunho salvo ${fmtD(data.atualizado_em)}</span>`;
   if(enviar){$("#bSend").textContent="Reenviar com alterações";msg.innerHTML=`<div class="done">Resposta enviada à comissão. Você pode voltar a este link e reenviar com alterações até o encerramento da consulta.</div>`}
   else if(!auto)msg.innerHTML="";
+}
+let ENC=false;
+function encerrar(){
+  app.querySelectorAll("textarea,input").forEach(el=>{el.disabled=true});
+  ["#bSave","#bSend"].forEach(q=>{const b=$(q);if(b)b.disabled=true});
+  const m=$("#msg");if(m)m.innerHTML=`<div class="err">A consulta foi encerrada às 23h59 de 3 de dezembro de 2026. Não é mais possível salvar ou enviar respostas. As respostas enviadas até o prazo foram recebidas pela comissão.</div>`;
+  const st=$("#stat");if(st&&!/Enviado/.test(st.textContent))st.innerHTML=`<span class="chip bad">Consulta encerrada</span>`;
 }
 const g2=id=>document.getElementById(id)?.value.trim()||"";
 
@@ -304,6 +313,7 @@ async function painel(){
 /* ---------- início ---------- */
 (async()=>{
   if(qs.has("painel")){painel();return}
+  try{const {data:pz}=await sb.rpc("form_prazo");ENC=!!pz?.encerrado}catch{}
   if(!TOKEN){const {data,error}=await sb.rpc("form_unidades");if(error||!Array.isArray(data)){app.innerHTML=`<div class="err">Não foi possível carregar a lista de unidades. Verifique a conexão e recarregue a página.</div>`;return}UNITS=data;if(REF&&UNITS.some(u=>u.ref===REF))abrir(REF);else inicio();return}
   const {data,error}=await sb.rpc("form_get",{p_token:TOKEN});
   if(error||!data||data.erro){app.innerHTML=heroHTML("Link não encontrado","Confira se o endereço foi copiado inteiro. Se o problema continuar, solicite um novo link à DIDEPE pelo e-mail didepe@ifrn.edu.br.","Acesso","Link inválido","");return}
