@@ -225,6 +225,18 @@ table.plain input.n{width:60px}
 .mrows{display:flex;flex-direction:column;gap:6px}.mtr{display:grid;grid-template-columns:minmax(0,1.3fr) 170px 190px minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px}.mtr.prop{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}.mtr.fora{opacity:.75}
 .mr-n{display:flex;flex-direction:column;min-width:0}.mr-n b{font-size:13.5px}.mr-n .muted{font-size:12px}.mr-v{display:flex;align-items:center;gap:8px}.mr-v input{width:70px;text-align:center;background:var(--surface)}.mr-v .muted{font-size:12px}.mr-s{font-size:12.5px;color:var(--fg-2)}.mtr select{background:var(--surface)}
 @media (max-width:860px){.mrule{grid-template-columns:minmax(0,1fr)}.mtr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mr-n{grid-column:1/-1}.mr-s{grid-column:1/-1}}
+@media (max-width:1100px) and (min-width:761px){.homegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid .hcard:last-child{grid-column:1/-1}}
+.cpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cpc{display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:left;white-space:normal;font-weight:400;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;min-height:228px;border:2px solid transparent}.cpc:hover{background:var(--surface);border-color:var(--accent-soft)}.cpc.pend{background:var(--soft);box-shadow:none;border:2px dashed var(--line)}
+.cpc-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.cpc-h b{font-size:14.5px}
+.cpt{width:100%;border-collapse:collapse;font-size:12.5px}.cpt th,.cpt td{padding:3px 4px;text-align:center}.cpt tbody th{text-align:left;font-weight:500;color:var(--fg-2)}.cpt thead th{font-weight:600}.cpt .lvdot{width:18px;height:18px;font-size:10px}.cpt tr.pp td,.cpt tr.pp th{font-weight:800;color:var(--fg);background:var(--accent-soft)}.cpt tr.pp th{border-radius:8px 0 0 8px}.cpt tr.pp td:last-child{border-radius:0 8px 8px 0}
+.cpbars{display:flex;flex-direction:column;gap:5px}.cpb{position:relative;height:8px;border-radius:99px;background:var(--soft-2)}.cpb i{display:block;height:100%;border-radius:99px}.cpb s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--fg-2);border-radius:2px}
+.cpc-f{font-size:12px;color:var(--fg-3);margin-top:auto}.warnt{color:var(--warn);font-weight:700}.okt{color:var(--ok);font-weight:700}
+.cpc-e{margin:auto 0;text-align:center;color:var(--fg-3);font-size:13px;line-height:1.6}.cpc-e span{font-size:12px}
+.cpk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.cpkc{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:6px}.cpkc.tot{background:var(--accent-soft)}
+.cpkh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin-bottom:2px}.cpkr{display:flex;justify-content:space-between;font-size:13px;color:var(--fg-2)}.cpkr b{color:var(--fg)}.cpkr.big{font-size:15px;color:var(--fg);font-weight:700}.cpkr.big b{font-size:22px}.cpkd{font-size:12px;color:var(--fg-3)}
+.cpd th,.cpd td{text-align:center}.cpd td:first-child,.cpd th:first-child{text-align:left}.cpd td.obs{text-align:left;font-size:12px;color:var(--fg-3);max-width:280px;white-space:normal}.cpd tr.nop td{color:var(--fg-3)}
+@media (max-width:860px){.cpk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.cpd td.obs,.cpd th:last-child{display:none}.cpd th,.cpd td{padding:6px 5px;font-size:12.5px}}
 .hk{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
 .dsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.dsum div{background:var(--soft);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}.dsum b{font-size:26px;font-weight:800}.dsum span{font-size:12.5px;color:var(--fg-2)}
 .dprog.big{height:12px;margin-top:12px}
@@ -235,7 +247,7 @@ table.plain input.n{width:60px}
 .dgc-f{font-size:12px;margin-top:auto}.dgc-f .okt{color:var(--ok);font-weight:600}.dgc-f .mut{color:var(--fg-3)}
 .defnav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 @media (max-width:600px){.dsum{grid-template-columns:minmax(0,1fr)}.dsum b{font-size:22px}}
-.homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.homegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .hcard{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:26px;display:flex;flex-direction:column;gap:12px}
 .hcard p{margin:0;color:var(--fg-2)}
 .hicon{width:46px;height:46px;border-radius:16px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:20px}
@@ -318,6 +330,7 @@ table.plain input.n{width:60px}
       <nav class="nav" role="tablist" id="tabs">
         <button role="tab" data-mod="home">Início</button>
         <button role="tab" data-mod="dim">Quantitativos</button>
+        <button role="tab" data-mod="cps">Propostas dos campi</button>
         <button role="tab" data-mod="car">Definição de cargos</button>
         <button role="tab" data-mod="cad">Cadastros</button>
       </nav>
@@ -792,7 +805,7 @@ async function importCampusFile(file,uidv){
   }catch(e){S.impC.erro=e.message||String(e.code||e);S.impC.linhas=S.impC.linhas||[]}
   setProg("");render();
 }
-async function saveCampus(){const c=S.impC;const doc={unidade:c.u,arquivo:c.arquivo||"",importadoEm:new Date().toISOString(),estrategicos:c.estrategicos||[],linhas:c.linhas.filter(l=>l.cargo)};S.desej[c.u]=doc;S.impC=null;render();
+async function saveCampus(){const c=S.impC;const doc={unidade:c.u,arquivo:c.arquivo||"",importadoEm:new Date().toISOString(),estrategicos:c.estrategicos||[],linhas:c.linhas.filter(l=>l.cargo)};S.desej[c.u]=doc;S.impC=null;S.tab="campi";S.cpUnit=c.u;render();window.scrollTo(0,0);
   if(S.db){try{await S.db.doc("desejado/"+c.u).set(doc);flash("Proposta do campus salva","ok")}catch(e){flash("Não foi possível salvar: "+(e.message||e.code),"warn")}}}
 
 /* comparação e definição */
@@ -962,9 +975,63 @@ function viewQuadro(){
     h+=`</div></section>`}
   return h;
 }
+function cpRows(u){
+  const rows={};const get=(c,l)=>{const k=normC(c);if(!k)return null;return rows[k]||(rows[k]={k,cargo:niceC(c),nivel:l||"",atual:0,desejado:null,exist:0})};
+  for(const r of S.quadro?.linhas||[])if(r.u===u.id){const x=get(r.cargo,r.nivel);if(x){x.atual+=n(r.qtd);if(!x.nivel)x.nivel=r.nivel}}
+  for(const r of S.desej?.[u.id]?.linhas||[]){const x=get(r.cargo,r.nivel);if(x){x.desejado=(x.desejado||0)+n(r.qtd);if(!x.nivel)x.nivel=r.nivel;if(r.estrategico)x.est=true;if(r.obs)x.set=(x.set?x.set+"; ":"")+r.obs}}
+  for(const v of S.base.vagas)if(v.unidade===u.id&&v.considerar!==false){const x=get(v.cargo,v.nivel);if(x){x.exist++;if(!x.nivel)x.nivel=v.nivel}}
+  const nm=nivelMap();Object.values(rows).forEach(r=>{if(!r.nivel)r.nivel=nm[r.k]||""});
+  return Object.values(rows).sort((a,b)=>(a.nivel||"Z").localeCompare(b.nivel||"Z")||((b.desejado??0)-b.atual-b.exist)-((a.desejado??0)-a.atual-a.exist)||a.cargo.localeCompare(b.cargo));
+}
+function cpLv(d){const o={C:0,D:0,E:0,X:0};for(const l of d?.linhas||[]){const k=LV.includes(l.nivel)?l.nivel:"X";o[k]+=n(l.qtd)}return o}
+function cpNow(u){const o={C:0,D:0,E:0};const va={C:0,D:0,E:0};for(const v of S.base.vagas)if(v.unidade===u.id&&v.considerar!==false&&va[v.nivel]!==undefined)va[v.nivel]++;LV.forEach(l=>o[l]=n(u.ocup?.[l])+va[l]);return{o,va,ab:n(u.ab)}}
 function viewCampi(){
+  const U=S.base.unidades;const u=S.cpUnit&&U.find(x=>x.id===S.cpUnit);
+  if(u)return cpDetail(u);
+  const nd=U.filter(x=>S.desej[x.id]).length;
+  let h=`<div class="card"><div class="card-h" style="margin:0"><div style="min-width:0"><div class="eyebrow">Propostas dos campi</div><h2>Propostas de dimensionamento enviadas pelos campi</h2><div class="muted">O quadro ideal de servidores que cada campus apresentou, por cargo e nível. É um insumo do dimensionamento: será comparado entre campi da mesma tipologia, considerado na definição dos cargos e pode ser ajustado após a conclusão dos trabalhos ou em diálogo com os gestores.</div></div>
+  <div class="row"><span class="chip ${nd===U.length?"ok":"warn"}">${nd} de ${U.length} recebidas</span><button class="pri" data-go="campiEnv">Enviar ou atualizar proposta</button></div></div></div>
+  <div class="lg" style="margin:0 4px 12px"><span><i class="sw" style="background:var(--occ)"></i>Hoje (ocupados SUAP + vagas existentes)</span><span><i class="sw" style="background:var(--accent)"></i>Proposta do campus</span><span><i class="sw" style="background:var(--fg-2);border-radius:2px;width:3px"></i>Referência da tipologia</span></div>`;
+  h+=`<div class="row" style="margin-bottom:12px">${groupingSelect("selGrpCp")}</div>`;
+  for(const g of groups()){h+=`<section class="grp"><div class="grp-h"><h3>${esc(g.nome)}</h3><span class="muted">${g.units.filter(x=>S.desej[x.id]).length} de ${g.units.length} recebidas</span></div><div class="cpgrid">`;
+    for(const x of g.units){const d=S.desej[x.id];const t=tipOf(x);const ref=t?t.ref:{C:0,D:0,E:0};const lv=cpLv(d);const nw=cpNow(x);const rT=sum3(ref),pT=sum3(lv)+lv.X,hT=sum3(nw.o)+nw.ab;const mx=Math.max(rT,pT,hT,1);
+      const bar=(v,c)=>`<div class="cpb"><i style="width:${v/mx*100}%;background:${c}"></i><s style="left:calc(${rT/mx*100}% - 1px)"></s></div>`;
+      h+=`<button class="cpc ${d?"":"pend"}" data-act="${d?"cpOpen":"cpSend"}" data-id="${esc(x.id)}"><div class="cpc-h"><b>${esc(x.nome)}</b><span class="chip ${d?"ok":"mute"}">${d?"Recebida":"Pendente"}</span></div>
+      ${d?`<table class="cpt"><thead><tr><th></th>${LV.map(l=>`<th><span class="lvdot lv-${l}">${l}</span></th>`).join("")}<th>Total</th></tr></thead><tbody>
+      <tr><th>Referência</th>${LV.map(l=>`<td>${ref[l]}</td>`).join("")}<td><b>${rT}</b></td></tr>
+      <tr><th>Hoje</th>${LV.map(l=>`<td>${nw.o[l]}</td>`).join("")}<td><b>${hT}</b></td></tr>
+      <tr class="pp"><th>Campus propõe</th>${LV.map(l=>`<td>${lv[l]}</td>`).join("")}<td><b>${pT}</b></td></tr></tbody></table>
+      <div class="cpbars">${bar(hT,"var(--occ)")}${bar(pT,"var(--accent)")}</div>
+      <div class="cpc-f">${d.linhas.length} cargos${pT!==rT?` · <span class="${pT>rT?"warnt":"okt"}">${pT>rT?"+":""}${pT-rT} em relação à referência</span>`:" · igual à referência"}</div>`
+      :`<div class="cpc-e">Ainda não enviada.<br><span>Toque para enviar o PDF ou digitar a proposta.</span></div>`}</button>`}
+    h+=`</div></section>`}
+  return h;
+}
+function cpDetail(u){
+  const d=S.desej[u.id];const t=tipOf(u);const ref=t?t.ref:{C:0,D:0,E:0};const nw=cpNow(u);const lv=cpLv(d);
+  const peers=groups().find(g=>g.units.some(x=>x.id===u.id))?.units||S.base.unidades;const ix=peers.findIndex(x=>x.id===u.id);const prv=peers[ix-1],nxt=peers[ix+1];
+  const when=d?.importadoEm?new Date(d.importadoEm).toLocaleDateString("pt-BR"):"";
+  let h=`<div class="defnav"><button class="ghost" data-act="cpOpen" data-id="">← Todas as propostas</button><div class="row">${prv?`<button class="ghost" data-act="cpOpen" data-id="${esc(prv.id)}">‹ ${esc(prv.nome)}</button>`:""}${nxt?`<button class="ghost" data-act="cpOpen" data-id="${esc(nxt.id)}">${esc(nxt.nome)} ›</button>`:""}</div></div>`;
+  h+=`<div class="card"><div class="card-h" style="margin:0"><div style="min-width:0"><div class="eyebrow">Proposta de dimensionamento do campus · ${esc(t?.nome||"sem tipologia")}</div><h2>${esc(u.nome)}</h2><div class="muted">${d?`${esc(d.arquivo||"Cadastro manual")}${when?" · registrada em "+when:""} · ${d.linhas.length} cargos`:"O campus ainda não enviou sua proposta."}</div></div>
+  <div class="row">${d?`<button data-act="cEdit" data-id="${esc(u.id)}">Editar dados</button>`:""}<label class="filebtn"><input type="file" id="fCd-${esc(u.id)}" accept=".pdf,.xlsx,.xls,.csv" data-act="fCampus" data-id="${esc(u.id)}">${d?"Substituir arquivo":"Enviar PDF"}</label>${d?"":`<button class="ghost" data-act="cManual" data-id="${esc(u.id)}">Digitar</button>`}</div></div>
+  <div class="where">Esta é a proposta <b>como o campus a apresentou</b>. Ela será comparada com as de outros campi da mesma tipologia e considerada na definição dos cargos, podendo ser alinhada após a conclusão dos trabalhos de dimensionamento ou em diálogo com os gestores do campus.</div></div>`;
+  if(!d)return h;
+  const pT=sum3(lv)+lv.X,rT=sum3(ref),hT=sum3(nw.o)+nw.ab;
+  h+=`<div class="cpk">${LV.map(l=>{const df=lv[l]-ref[l];return `<div class="cpkc"><div class="cpkh"><span class="lvdot lv-${l}">${l}</span>Nível ${l}</div><div class="cpkr"><span>Referência</span><b>${ref[l]}</b></div><div class="cpkr"><span>Hoje</span><b>${nw.o[l]}</b></div><div class="cpkr big"><span>Campus propõe</span><b>${lv[l]}</b></div><div class="cpkd ${df>0?"warnt":df<0?"okt":""}">${df===0?"igual à referência":(df>0?"+":"")+df+" em relação à referência"}</div></div>`}).join("")}
+  <div class="cpkc tot"><div class="cpkh">Total</div><div class="cpkr"><span>Referência</span><b>${rT}</b></div><div class="cpkr"><span>Hoje</span><b>${hT}</b></div><div class="cpkr big"><span>Campus propõe</span><b>${pT}</b></div><div class="cpkd ${pT>rT?"warnt":pT<rT?"okt":""}">${pT===rT?"igual à referência":(pT>rT?"+":"")+(pT-rT)+" em relação à referência"}</div></div></div>
+  <div class="muted small" style="margin:-6px 6px 14px">"Hoje" = ocupados no SUAP${nw.ab?` (inclui ${nw.ab} dos níveis A/B no total)`:""} + vagas existentes (${sum3(nw.va)}). ${lv.X?`${lv.X} posto(s) da proposta estão sem nível identificado.`:""}</div>`;
+  const rows=cpRows(u);
+  h+=`<div class="card"><div class="card-h"><div><h2>Distribuição por cargo</h2><div class="muted">Compara a proposta do campus com o que a unidade tem hoje em cada cargo.${S.quadro?"":" O quadro atual de servidores por cargo ainda não foi importado: a coluna \"Tem hoje\" fica zerada."}</div></div></div>
+  <div class="legend2"><span><b>Tem hoje</b> servidores no cargo (quadro atual)</span><span><b>Vagas exist.</b> códigos vagos no cargo</span><span><b>Campus propõe</b> total desejado</span><span><b>Diferença</b> propõe − tem hoje − vagas</span></div>`;
+  for(const l of [...LV,""]){const rs=rows.filter(r=>(r.nivel||"")===l);if(!rs.length)continue;const s=k=>rs.reduce((a,r)=>a+(n(r[k])||0),0);const dd=s("desejado")-s("atual")-s("exist");
+    h+=`<div class="lvblock"><div class="lvhead">${l?`<span class="lvdot lv-${l}">${l}</span> Nível ${l}`:"Nível não identificado"}<span class="muted">propõe <b>${s("desejado")}</b> · tem hoje ${s("atual")} · vagas ${s("exist")} · diferença <b class="${dd>0?"warnt":dd<0?"okt":""}">${dd>0?"+":""}${dd}</b></span></div>
+    <div class="cmp"><table class="cpd"><thead><tr><th>Cargo</th><th>Tem hoje</th><th>Vagas exist.</th><th>Campus propõe</th><th>Diferença</th><th>Setores / observação</th></tr></thead><tbody>${rs.map(r=>{const df=(r.desejado??0)-r.atual-r.exist;return `<tr class="${r.desejado===null?"nop":""}"><td>${r.est?'<span class="star" title="Cargo estratégico">★</span> ':""}${esc(r.cargo)}${r.desejado===null?' <span class="chip mute">não consta na proposta</span>':""}</td><td>${r.atual||"–"}</td><td>${r.exist||"–"}</td><td><b>${r.desejado??"–"}</b></td><td class="${df>0?"warnt":df<0?"okt":""}"><b>${df>0?"+":""}${df}</b></td><td class="obs">${esc(r.set||"")}</td></tr>`}).join("")}</tbody></table></div></div>`}
+  h+=`<div class="muted small" style="margin-top:8px">Diferença positiva: o campus pede mais servidores do que tem no cargo. Negativa: tem mais do que pede (possível excedente).</div></div>`;
+  return h;
+}
+function viewCampiEnv(){
   const sel=S.upUnit||S.base.unidades[0]?.id;
-  let h=`<div class="card upcard"><div><div class="eyebrow">Propostas enviadas pelos campi</div><h2>Proposta de dimensionamento do campus</h2><div class="muted" style="margin-bottom:6px">É o quadro ideal que cada campus envia. Serve de referência para a <b>proposta de definição de cargos</b> (coluna "campus pede").</div><div class="muted">Relatório em PDF no modelo da DIGPE (Quadro 2 – modelo ideal) ou planilha. O sistema lê os postos por cargo e você revisa antes de gravar. O arquivo não é armazenado: só os dados extraídos ficam salvos.</div></div>
+  let h=`<div class="card upcard"><div><div class="eyebrow">Propostas dos campi</div><h2>Enviar ou atualizar a proposta de um campus</h2><div class="muted" style="margin-bottom:6px">Para ver as propostas já recebidas, use <b>Visão das propostas</b>.</div><div class="muted">Relatório em PDF no modelo da DIGPE (Quadro 2 – modelo ideal) ou planilha. O sistema lê os postos por cargo e você revisa antes de gravar. O arquivo não é armazenado: só os dados extraídos ficam salvos.</div></div>
   <div class="upform"><label class="small" for="upUnit">Unidade</label><select id="upUnit" data-act="upUnit">${S.base.unidades.map(u=>`<option value="${esc(u.id)}"${u.id===sel?" selected":""}>${esc(u.nome)}${S.desej[u.id]?" (já enviada)":""}</option>`).join("")}</select>
   <label class="filebtn big"><input type="file" id="fUp" accept=".pdf,.xlsx,.xls,.csv" data-act="fCampus" data-id="${esc(sel)}">Escolher arquivo da proposta</label><button class="ghost" data-act="cManual" data-id="${esc(sel)}">Digitar manualmente</button></div></div>`;
   if(S.prog)h+=`<div class="toast ok" id="prog">${esc(S.prog)}</div>`;
@@ -972,10 +1039,10 @@ function viewCampi(){
   if(C&&C.linhas){const u=S.base.unidades.find(x=>x.id===C.u);
     h+=`<div class="card"><div class="card-h"><div><h2>Revisar proposta de ${esc(u?.nome||"")}</h2><div class="muted">${esc(C.arquivo||"Cadastro manual")}${C.metodo?" · "+esc(C.metodo):""}${C.erro?" · "+esc(C.erro):""}</div><div class="muted">Total desejado: <b>${C.linhas.reduce((a,l)=>a+n(l.qtd),0)}</b> (${LV.map(l=>l+" "+C.linhas.filter(x=>x.nivel===l).reduce((a,x)=>a+n(x.qtd),0)).join(" · ")})</div></div><div class="row"><button class="pri" data-act="cOk">Gravar</button><button class="ghost" data-act="cCancel">Cancelar</button></div></div>
     <div class="clist">${C.linhas.map((l,ix)=>`<div class="cline"><span class="row" style="flex-wrap:nowrap;gap:6px">${l.estrategico?'<span class="star" title="Cargo estratégico (Quadro 1)">★</span>':""}<input type="text" list="dlCargos" id="cc-${ix}" aria-label="Cargo" data-act="cEd" data-id="${ix}" data-f="cargo" value="${esc(l.cargo)}" style="flex:1;min-width:0"></span><select id="cn-${ix}" aria-label="Nível" data-act="cEd" data-id="${ix}" data-f="nivel"><option value="">?</option>${LV.map(x=>`<option${l.nivel===x?" selected":""}>${x}</option>`).join("")}</select><input type="number" min="0" id="cq-${ix}" aria-label="Quantidade desejada" data-act="cEd" data-id="${ix}" data-f="qtd" value="${l.qtd}" style="width:100%"><div class="full"><input type="text" id="co-${ix}" aria-label="Setores e observação" placeholder="Setores / observação${l.atualDoc!==null&&l.atualDoc!==undefined?" (atual no documento: "+l.atualDoc+")":""}" data-act="cEd" data-id="${ix}" data-f="obs" value="${esc(l.obs)}"><button class="ghost danger" data-act="cDel" data-id="${ix}">Remover</button></div></div>`).join("")}</div><button style="margin-top:10px" data-act="cAdd">Adicionar cargo</button></div>`}
-  h+=`<div class="row" style="margin-bottom:12px">${groupingSelect("selGrpCp")}</div>`;
+  h+=`<div class="row" style="margin-bottom:12px">${groupingSelect("selGrpCp2")}</div>`;
   for(const g of groups()){h+=`<section class="grp"><div class="grp-h"><h3>${esc(g.nome)}</h3></div><div class="qgrid">`;
     for(const u of g.units){const d=S.desej[u.id];const tot=d?d.linhas.reduce((a,l)=>a+n(l.qtd),0):0;
-      h+=`<article class="qcard"><div class="qhead" style="cursor:default"><span><b>${esc(u.nome)}</b>${d?`<span class="muted"> · ${d.linhas.length} cargos · ${tot} desejados</span>`:'<span class="muted"> · sem proposta</span>'}</span><span class="row">${d?`<span class="chip ok">Recebida</span>`:`<span class="chip mute">Pendente</span>`}<label class="filebtn sm"><input type="file" id="fC-${esc(u.id)}" accept=".pdf,.xlsx,.xls,.csv" data-act="fCampus" data-id="${esc(u.id)}">${d?"Substituir":"Enviar PDF"}</label>${d?`<button class="ghost" data-act="cEdit" data-id="${esc(u.id)}">Editar</button>`:`<button class="ghost" data-act="cManual" data-id="${esc(u.id)}">Digitar</button>`}</span></div></article>`}
+      h+=`<article class="qcard"><div class="qhead" style="cursor:default"><span><b>${esc(u.nome)}</b>${d?`<span class="muted"> · ${d.linhas.length} cargos · ${tot} desejados</span>`:'<span class="muted"> · sem proposta</span>'}</span><span class="row">${d?`<span class="chip ok">Recebida</span>`:`<span class="chip mute">Pendente</span>`}<label class="filebtn sm"><input type="file" id="fC-${esc(u.id)}" accept=".pdf,.xlsx,.xls,.csv" data-act="fCampus" data-id="${esc(u.id)}">${d?"Substituir":"Enviar PDF"}</label>${d?`<button class="ghost" data-act="cpOpen" data-id="${esc(u.id)}">Ver</button><button class="ghost" data-act="cEdit" data-id="${esc(u.id)}">Editar</button>`:`<button class="ghost" data-act="cManual" data-id="${esc(u.id)}">Digitar</button>`}</span></div></article>`}
     h+=`</div></section>`}
   return h;
 }
@@ -989,8 +1056,11 @@ function viewInicio(){
    <ul class="hst"><li>${S.props.filter(p=>!isDraft(p)).length} proposta(s) concluída(s) · ${S.props.filter(isDraft).length} em preenchimento</li><li>${P?"Aprovada: <b>"+esc(P.nome)+"</b>":"Nenhuma proposta aprovada ainda"}</li></ul>
    <div class="hacts"><button class="pri" data-go="prontas">Propostas de quantitativos</button><button data-go="construir">Construir proposta</button></div></article>
   <article class="hcard"><div class="hicon" aria-hidden="true">2</div><div class="hk">Etapa 2</div><h2>Definição dos cargos</h2><p><b>Quais cargos</b> ocuparão as vagas de cada campus, a partir dos quantitativos da proposta aprovada, comparando o quadro atual com a proposta de dimensionamento enviada por cada campus.</p>
-   <ul class="hst">${g?`<li>${g.us} de ${g.av} vagas com cargo definido · ${g.done} de ${g.n} campi concluídos</li>`:"<li>Aguardando a aprovação de uma proposta de quantitativos</li>"}<li>Propostas enviadas pelos campi: ${nd} de ${nU} · Quadro atual: ${q}</li></ul>
-   <div class="hacts"><button class="pri" data-go="definir">Proposta de definição de cargos</button><button data-go="campi">Propostas dos campi</button><button data-go="quadro">Quadro atual</button></div></article>
+   <ul class="hst">${g?`<li>${g.us} de ${g.av} vagas com cargo definido · ${g.done} de ${g.n} campi concluídos</li>`:"<li>Aguardando a aprovação de uma proposta de quantitativos</li>"}<li>Quadro atual de servidores: ${q}</li></ul>
+   <div class="hacts"><button class="pri" data-go="definir">Proposta de definição de cargos</button><button data-go="quadro">Quadro atual</button></div></article>
+  <article class="hcard"><div class="hicon" aria-hidden="true">★</div><div class="hk">Insumo</div><h2>Propostas dos campi</h2><p>O <b>quadro ideal</b> que cada campus apresentou no seu estudo de dimensionamento, por cargo e nível. Será comparado entre campi da mesma tipologia e considerado na definição dos cargos.</p>
+   <ul class="hst"><li>${nd} de ${nU} propostas recebidas</li><li>Podem ser ajustadas após os trabalhos de dimensionamento ou em diálogo com os gestores</li></ul>
+   <div class="hacts"><button class="pri" data-go="campi">Ver propostas dos campi</button><button data-go="campiEnv">Enviar ou atualizar</button></div></article>
   </div><div class="hfoot"><button class="ghost" data-go="cadastros">Cadastros: tipologias, unidades, vagas existentes e vagas recebidas</button></div></div>`;
 }
 /* ---------- render ---------- */
@@ -1000,14 +1070,14 @@ function render(){
   const p=pool();
   $("#hdrMeta").textContent=`${S.base.unidades.length} unidades · ${S.base.vagas.filter(v=>v.considerar!==false).length} vagas existentes · ${sum3(p.rec)} vagas recebidas${S.base.fonte?" · "+S.base.fonte:""}`;
   $("#btnPan").setAttribute("aria-pressed",S.pan);$("#btnPan").classList.toggle("on",S.pan);
-  const MOD={inicio:"home",prontas:"dim",construir:"dim",definir:"car",quadro:"car",campi:"car",cadastros:"cad"};const SUB={dim:[["prontas","Propostas de quantitativos"],["construir","Construir proposta"]],car:[["definir","Proposta de definição de cargos"],["campi","Propostas enviadas pelos campi"],["quadro","Quadro atual de servidores"]],cad:[],home:[]};const md=MOD[S.tab]||"home";
+  const MOD={inicio:"home",prontas:"dim",construir:"dim",definir:"car",quadro:"car",campi:"cps",campiEnv:"cps",cadastros:"cad"};const SUB={dim:[["prontas","Propostas de quantitativos"],["construir","Construir proposta"]],cps:[["campi","Visão das propostas"],["campiEnv","Enviar ou atualizar"]],car:[["definir","Proposta de definição de cargos"],["quadro","Quadro atual de servidores"]],cad:[],home:[]};const md=MOD[S.tab]||"home";
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.mod===md));
   $("#subnav").innerHTML=SUB[md].map(([k,t])=>`<button data-tab="${k}" aria-selected="${S.tab===k}">${t}</button>`).join("");$("#subnav").hidden=!SUB[md].length;
   $("#btnPan").hidden=md!=="dim";
   const pan=$("#panorama");pan.hidden=!S.pan||md!=="dim";
   if(S.pan&&md==="dim"){const P=S.tab==="prontas"&&S.focusId&&propById(S.focusId)?propById(S.focusId):S.cur;pan.innerHTML=P?panoramaHTML(P,P===S.cur?(S.cur.nome+(S.dirty?" (em construção)":"")):P.nome):`<div class="empty">Abra ou crie uma proposta para ver o panorama.</div>`}
   const dl=new Set([...CARGOS_BASE,...S.base.lotes.map(l=>l.cargo),...S.base.vagas.map(v=>niceC(v.cargo)),...(S.quadro?.linhas||[]).map(r=>r.cargo)]);$("#dlCargos").innerHTML=[...dl].filter(Boolean).map(c=>`<option value="${esc(c)}">`).join("");
-  const f={inicio:viewInicio,prontas:viewProntas,construir:viewConstruir,cadastros:viewCadastros,definir:viewDefinir,quadro:viewQuadro,campi:viewCampi}[S.tab]||viewInicio;
+  const f={inicio:viewInicio,prontas:viewProntas,construir:viewConstruir,cadastros:viewCadastros,definir:viewDefinir,quadro:viewQuadro,campi:viewCampi,campiEnv:viewCampiEnv}[S.tab]||viewInicio;
   const y=window.scrollY;$("#view").innerHTML=f();window.scrollTo(0,y);
 }
 
@@ -1015,8 +1085,8 @@ function render(){
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-home]")){S.tab="inicio";S.confirm=null;render();window.scrollTo(0,0);return}
   const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.go){S.tab=b.dataset.go;S.confirm=null;render();window.scrollTo(0,0);return}
-  if(b.dataset.mod){S.tab={home:"inicio",dim:"prontas",car:"definir",cad:"cadastros"}[b.dataset.mod];save("dim2.tab",S.tab);S.confirm=null;render();return}
+  if(b.dataset.go){if(b.dataset.go==="campi")S.cpUnit=null;S.tab=b.dataset.go;S.confirm=null;render();window.scrollTo(0,0);return}
+  if(b.dataset.mod){S.tab={home:"inicio",dim:"prontas",cps:"campi",car:"definir",cad:"cadastros"}[b.dataset.mod];if(b.dataset.mod==="cps")S.cpUnit=null;save("dim2.tab",S.tab);S.confirm=null;render();return}
   if(b.dataset.tab){S.tab=b.dataset.tab;save("dim2.tab",S.tab);S.confirm=null;render();return}
   if(b.id==="btnPan"){S.pan=!S.pan;save("dim.pan",S.pan?"1":"0");render();return}
   const a=b.dataset.act;if(!a)return;const id=b.dataset.id;const B=S.base;
@@ -1070,8 +1140,10 @@ document.addEventListener("click",e=>{
     case "cCancel":S.impC=null;render();break;
     case "cAdd":S.impC.linhas.push({cargo:"",nivel:"",qtd:1,obs:""});render();break;
     case "cDel":S.impC.linhas.splice(n(id),1);render();break;
-    case "cEdit":{const d=S.desej[id];S.impC={u:id,arquivo:d.arquivo,estrategicos:d.estrategicos||[],linhas:clone(d.linhas)};render();window.scrollTo(0,0);break}
-    case "cManual":S.impC={u:id,arquivo:"",linhas:[{cargo:"",nivel:"",qtd:1,obs:""}]};render();window.scrollTo(0,0);break;
+    case "cpOpen":S.cpUnit=id||null;S.tab="campi";render();window.scrollTo(0,0);break;
+    case "cpSend":S.upUnit=id;S.tab="campiEnv";render();window.scrollTo(0,0);break;
+    case "cEdit":{S.tab="campiEnv";const d=S.desej[id];S.impC={u:id,arquivo:d.arquivo,estrategicos:d.estrategicos||[],linhas:clone(d.linhas)};render();window.scrollTo(0,0);break}
+    case "cManual":S.tab="campiEnv";S.impC={u:id,arquivo:"",linhas:[{cargo:"",nivel:"",qtd:1,obs:""}]};render();window.scrollTo(0,0);break;
     case "genAll":S.confirm="genAll";render();break;
     case "genAllYes":S.base.unidades.forEach(u=>genCargos(u.id));S.confirm=null;markDirty();break;
     case "toggleAll":S.showAllCargos=!S.showAllCargos;render();break;
@@ -1107,7 +1179,7 @@ document.addEventListener("change",e=>{
     case "upUnit":S.upUnit=t.value;render();break;
     case "dset":setDef(t.dataset.u,t.dataset.c,t.dataset.l,n(t.value));render();break;
     case "fQuadro":if(t.files[0])importQuadroFile(t.files[0]);break;
-    case "fCampus":if(t.files[0])importCampusFile(t.files[0],id);window.scrollTo(0,0);break;
+    case "fCampus":S.tab="campiEnv";if(t.files[0])importCampusFile(t.files[0],id);window.scrollTo(0,0);break;
     case "impSheet":S.imp.sheet=t.value;loadSheet();render();break;
     case "impCol":S.imp.cols[id]=n(t.value);break;
     case "impU":S.imp.units[n(id)].u=t.value;render();break;
@@ -1165,8 +1237,8 @@ render();
 
 <script>
 /* aviso de nova versão publicada */
-(function(){const BUILD="2026-11-11-2045";let shown=false;
-async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD){shown=true;const d=document.createElement("div");d.className="newver";d.innerHTML='Há uma versão nova do sistema. <button type="button">Atualizar agora</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
+(function(){const BUILD="2026-11-30-2200";let shown=false;
+async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const BUILD="2026-11-30-2200"]+)"/);if(m&&m[1]!==BUILD){shown=true;const d=document.createElement("div");d.className="newver";d.innerHTML='Há uma versão nova do sistema. <button type="button">Atualizar agora</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,5000);})();
 </script>
 <style>.newver{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--fg);color:var(--bg);padding:10px 12px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}.newver button{background:var(--accent);color:var(--accent-fg)}</style>
