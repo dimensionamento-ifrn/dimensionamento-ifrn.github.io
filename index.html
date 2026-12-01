@@ -230,7 +230,7 @@ table.plain input.n{width:60px}
 .mrows{display:flex;flex-direction:column;gap:6px}.mtr{display:grid;grid-template-columns:minmax(0,1.3fr) 170px 190px minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px}.mtr.prop{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}.mtr.fora{opacity:.75}
 .mr-n{display:flex;flex-direction:column;min-width:0}.mr-n b{font-size:13.5px}.mr-n .muted{font-size:12px}.mr-v{display:flex;align-items:center;gap:8px}.mr-v input{width:70px;text-align:center;background:var(--surface)}.mr-v .muted{font-size:12px}.mr-s{font-size:12.5px;color:var(--fg-2)}.mtr select{background:var(--surface)}
 @media (max-width:860px){.mrule{grid-template-columns:minmax(0,1fr)}.mtr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mr-n{grid-column:1/-1}.mr-s{grid-column:1/-1}}
-@media (max-width:1100px) and (min-width:761px){.homegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.homegrid .hcard:last-child{grid-column:1/-1}}
+@media (max-width:900px){.homegrid{grid-template-columns:minmax(0,1fr)!important;max-width:560px;margin:0 auto}}
 .cphead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin:4px 4px 18px}.cphead h2{font-size:22px;margin-bottom:4px}.cphead>div:first-child{min-width:0;flex:1 1 360px}
 .cppend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--line)}.cppend span{font-size:12.5px;color:var(--fg-3);margin-right:4px}.cppend button{font-size:12.5px;padding:5px 12px}
 @media (max-width:600px){.brand{flex-wrap:wrap;row-gap:8px}.bdiv{display:none}.btitle{flex-basis:100%}}
@@ -261,7 +261,7 @@ table.plain input.n{width:60px}
 .hicon{width:46px;height:46px;border-radius:16px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:20px}
 .hst{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--fg-3)}
 .hst li::before{content:"•";margin-right:6px;color:var(--accent)}
-.hacts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+.hacts{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:6px}.hacts button{width:100%;white-space:normal;line-height:1.25;text-align:center}.hcard{min-width:0}
 .hfoot{text-align:center;margin-top:18px}.hfoot button{white-space:normal}
 .upcard{display:flex;flex-direction:column;gap:14px}
 .upform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -1237,7 +1237,7 @@ render();
 
 <script>
 /* aviso de nova versão publicada */
-(function(){const BUILD="2026-11-30-2310";let shown=false;
+(function(){const BUILD="2026-11-30-2320";let shown=false;
 async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD){shown=true;const d=document.createElement("div");d.className="newver";d.innerHTML='Há uma versão nova do sistema. <button type="button">Atualizar agora</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,5000);})();
 </script>
