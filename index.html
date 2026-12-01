@@ -297,7 +297,10 @@ table.plain input.n{width:60px}
 @media (max-width:760px){.crow2{grid-template-columns:minmax(0,1fr);gap:8px}.c2a{flex-direction:row;justify-content:space-between}.rrow{grid-template-columns:minmax(0,1fr)}.defbar{flex-direction:column;align-items:stretch}.defbar .row{justify-content:space-between}}
 .cmphead{display:grid;gap:12px}
 .cmpk{background:var(--soft);border-radius:18px;padding:14px 16px;border-top:5px solid;display:flex;flex-direction:column;gap:10px;min-width:0}
-.cmpl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cmpm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cmpm div{background:var(--surface);border-radius:12px;padding:6px;text-align:center;display:flex;flex-direction:column}.cmpm b{font-size:17px;font-weight:800}.cmpm span{font-size:11px;color:var(--fg-3)}
+.cmpl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cmpm{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+.ccn i.pc{font-style:normal;font-size:11.5px;font-weight:700;color:var(--fg-2);background:var(--soft-2);padding:1px 7px;border-radius:999px;margin-left:auto}
+.ccbig em.pc{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--fg-2);margin-top:2px}
+tr.sub.tot td{font-size:13px;font-weight:800;color:var(--fg);border-top:2px solid var(--line);padding-top:10px}.cmpm div{background:var(--surface);border-radius:12px;padding:6px;text-align:center;display:flex;flex-direction:column}.cmpm b{font-size:17px;font-weight:800}.cmpm span{font-size:11px;color:var(--fg-3)}
 .letter{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;color:#fff;font-weight:800;font-size:13px;flex:none}
 .cmpt th{vertical-align:top;padding:8px 10px;min-width:170px}.cmpt th .thn{color:var(--fg);font-size:12.5px;margin-top:4px;white-space:normal}.cmpt th.cu,.cmpt td.cu{min-width:190px;text-align:left}
 .cmpt td{vertical-align:top}.cmpt tr.dif td{background:var(--warn-bg)}.cmpt tr.dif td.cu{background:var(--warn-bg)}
@@ -310,7 +313,7 @@ table.plain input.n{width:60px}
 .ccards{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.ccards>.ccard{flex:0 1 272px}.tog.pick[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);box-shadow:none}
 .ccard{background:var(--soft);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .cch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-height:44px}
-.ccbig{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:6px;align-items:end;text-align:center}.ccbig span{display:block;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em}.ccbig b{font-size:24px;font-weight:800}.ccbig .arr{font-size:18px;color:var(--fg-3);padding-bottom:4px}
+.ccbig{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:6px;align-items:start;text-align:center}.ccbig .arr{align-self:center}.ccbig span{display:block;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em}.ccbig b{font-size:24px;font-weight:800}.ccbig .arr{font-size:18px;color:var(--fg-3);padding-bottom:4px}
 .cct{width:100%;border-collapse:collapse;font-size:13px}.cct th,.cct td{padding:5px 4px;text-align:center;border-bottom:1px solid var(--line,rgba(0,0,0,.06))}.cct thead th{font-size:11px;color:var(--fg-3);font-weight:600}.cct tbody th{text-align:left;font-weight:600}.cct td.nv{color:var(--ok);font-weight:700}.cct td.neg{color:var(--bad)}.cct tr:last-child th,.cct tr:last-child td{border-bottom:0;font-weight:800}
 @media (max-width:760px){.cfil{grid-template-columns:minmax(0,1fr)}.cbr{grid-template-columns:minmax(0,1fr) 92px}.cbn{grid-column:1/-1}}
 .cmpt tr.sub td{background:transparent;color:var(--fg-2);font-size:12px;padding-top:4px}
@@ -573,6 +576,7 @@ function viewProntas(){
   const mode=S.cmpMode==="campi"?"campi":"prop";
   const lvl=o=>LV.map(l=>`${l} ${o[l]}`).join(" · ");
   const atual=i=>{const o={};LV.forEach(l=>o[l]=i.oc[l]+i.va[l]);return o};
+  const pct=(x,r)=>r?Math.round(x/r*100)+"%":"–";const UALL=S.base.unidades;const totNow=UALL.reduce((a,u)=>{const i=info(u,{aloc:{}});return a+i.occT+i.vaT},0);const totRef=UALL.reduce((a,u)=>a+info(u,{aloc:{}}).refT,0);
   const stOf=i=>i.hitRef?["ok","tipologia completa"]:i.excl?["mute","fora da meta"]:i.meta!==null?(i.hitMeta?["ok","atinge a meta "+i.meta]:["bad","faltam "+(i.meta-i.tot)+" p/ meta "+i.meta]):["warn","faltam "+(i.refT-i.tot)+" p/ tipologia"];
   const mbar=(i,showNew)=>{const now=i.occT+i.vaT;const base=Math.max(i.refT,i.tot,1);return `<div class="mb"><i style="width:${now/base*100}%;background:var(--occ)"></i>${showNew&&i.noT?`<i style="width:${i.noT/base*100}%;background:var(--accent)"></i>`:""}<s style="left:calc(${Math.min(100,i.refT/base*100)}% - 1px)"></s></div>`};
   h+=`<div class="card"><div class="card-h"><div><div class="eyebrow">Comparação</div><h2>${mode==="prop"?"Situação atual × propostas":"Comparar campi"}</h2><div class="muted">${mode==="prop"?'Para cada unidade: como está hoje (ocupados + vagas já existentes) e como fica em cada proposta marcada em "Comparar". Cada proposta recebe uma letra.':"Escolha a proposta e os campi para ver, lado a lado, a situação atual e a nova de cada um."}</div></div>
@@ -580,7 +584,7 @@ function viewProntas(){
   if(mode==="prop"){
     h+=`<div class="row" style="margin-bottom:12px">${groupingSelect("selGrpCmp")}<label class="small"><input type="checkbox" id="cmpDiff" data-act="cmpDiff"${S.cmpDiff?" checked":""}> só unidades em que as propostas diferem</label></div>`;
     if(!C.length){h+=`<div class="muted">Nenhuma proposta marcada. Toque em "Comparar" nos cartões acima.</div></div>`;return h}
-    h+=`<div class="cmphead" style="grid-template-columns:repeat(${C.length},minmax(0,1fr))">${C.map((p,ix)=>{const s=stats(p);return `<div class="cmpk" style="border-top-color:${PC[ix%PC.length]}"><div class="cmpl"><span class="letter" style="background:${PC[ix%PC.length]}">${LET[ix]}</span><b>${esc(p.nome)}</b>${p.aprovada?'<span class="chip ok">Aprovada</span>':""}</div><div class="cmpm"><div><b>${s.aloc}</b><span>vagas alocadas</span></div><div><b>${s.ok} de ${s.meta}</b><span>atingem a meta</span></div><div><b>${s.def}</b><span>falta p/ referência</span></div></div></div>`}).join("")}</div>`;
+    h+=`<div class="cmphead" style="grid-template-columns:repeat(${C.length},minmax(0,1fr))">${C.map((p,ix)=>{const s=stats(p);return `<div class="cmpk" style="border-top-color:${PC[ix%PC.length]}"><div class="cmpl"><span class="letter" style="background:${PC[ix%PC.length]}">${LET[ix]}</span><b>${esc(p.nome)}</b>${p.aprovada?'<span class="chip ok">Aprovada</span>':""}</div><div class="cmpm"><div><b>${s.aloc}</b><span>vagas alocadas</span></div><div><b>${s.ok} de ${s.meta}</b><span>atingem a meta</span></div><div><b>${s.def}</b><span>falta p/ referência</span></div><div><b>${pct(totNow,totRef)} → ${pct(UALL.reduce((a,u)=>a+info(u,p).tot,0),totRef)}</b><span>da referência, antes → depois</span></div></div></div>`}).join("")}</div>`;
     h+=`<div class="lg" style="margin-top:12px"><span><i class="sw" style="background:var(--occ)"></i>Atual (ocupados + vagas existentes)</span><span><i class="sw" style="background:var(--accent)"></i>Vagas novas da proposta</span><span><i class="sw" style="background:var(--fg-2);border-radius:2px;width:3px"></i>Referência da tipologia</span></div>`;
     h+=`<div class="cmp" style="margin-top:10px"><table class="cmpt"><thead><tr><th class="cu">Unidade</th><th class="now">Situação atual<div class="muted">ocupados + vagas existentes</div></th>${C.map((p,ix)=>`<th><span class="letter" style="background:${PC[ix%PC.length]}">${LET[ix]}</span><div class="thn">Nova situação</div><div class="muted">${esc(p.nome)}</div></th>`).join("")}</tr></thead><tbody>`;
     let shown=0;
@@ -590,10 +594,12 @@ function viewProntas(){
       h+=`<tr class="gh"><td colspan="${C.length+2}">${esc(g.nome)}</td></tr>`;
       for(const u of rows){shown++;const i0=info(u,{aloc:{},metas:C[0].metas,excluidas:C[0].excluidas});const vals=C.map(p=>trip(alocOf(u.id,p)));const diff=C.length>1&&vals.some(x=>x!==vals[0]);const now=i0.occT+i0.vaT;
         h+=`<tr class="${diff?"dif":""}"><td class="cu"><b>${esc(u.nome)}</b>${diff?' <span class="chip warn">difere</span>':""}<div class="muted">referência ${i0.refT} (${lvl(i0.ref)})</div></td>
-        <td class="now"><div class="cc"><div class="ccn"><b class="z2">${now}</b><span>de ${i0.refT}</span></div><div class="ccf">${lvl(atual(i0))}</div>${mbar(i0,false)}<span class="chip ${now>=i0.refT?"ok":"mute"}">${now>=i0.refT?"tipologia completa":"faltam "+(i0.refT-now)}</span></div></td>
-        ${C.map(p=>{const i=info(u,p);const st=stOf(i);return `<td><div class="cc"><div class="ccn"><b>${i.tot}</b><span>de ${i.refT}</span>${i.noT?`<em>+${i.noT}</em>`:`<em class="z">+0</em>`}</div><div class="ccf">${lvl(i.prev)}</div>${mbar(i,true)}<span class="chip ${st[0]}">${st[1]}</span></div></td>`}).join("")}</tr>`}
-      h+=`<tr class="sub"><td class="cu">Subtotal ${esc(g.nome)}</td><td class="now">${g.units.reduce((a,u)=>{const i=info(u,{aloc:{}});return a+i.occT+i.vaT},0)}</td>${C.map(p=>`<td>${g.units.reduce((a,u)=>a+info(u,p).tot,0)} <b>(+${g.units.reduce((a,u)=>a+sum3(alocOf(u.id,p)),0)})</b></td>`).join("")}</tr>`;
+        <td class="now"><div class="cc"><div class="ccn"><b class="z2">${now}</b><span>de ${i0.refT}</span><i class="pc">${pct(now,i0.refT)}</i></div><div class="ccf">${lvl(atual(i0))}</div>${mbar(i0,false)}<span class="chip ${now>=i0.refT?"ok":"mute"}">${now>=i0.refT?"tipologia completa":"faltam "+(i0.refT-now)}</span></div></td>
+        ${C.map(p=>{const i=info(u,p);const st=stOf(i);return `<td><div class="cc"><div class="ccn"><b>${i.tot}</b><span>de ${i.refT}</span>${i.noT?`<em>+${i.noT}</em>`:`<em class="z">+0</em>`}<i class="pc">${pct(i.tot,i.refT)}</i></div><div class="ccf">${lvl(i.prev)}</div>${mbar(i,true)}<span class="chip ${st[0]}">${st[1]}</span></div></td>`}).join("")}</tr>`}
+      {const gr=g.units.reduce((a,u)=>a+info(u,{aloc:{}}).refT,0);const gn=g.units.reduce((a,u)=>{const i=info(u,{aloc:{}});return a+i.occT+i.vaT},0);
+      h+=`<tr class="sub"><td class="cu">Subtotal ${esc(g.nome)} · ref. ${gr}</td><td class="now">${gn} · <b>${pct(gn,gr)}</b></td>${C.map(p=>{const gt=g.units.reduce((a,u)=>a+info(u,p).tot,0);return `<td>${gt} <b>(+${g.units.reduce((a,u)=>a+sum3(alocOf(u.id,p)),0)})</b> · <b>${pct(gt,gr)}</b></td>`}).join("")}</tr>`;}
     }
+    if(shown)h+=`<tr class="sub tot"><td class="cu">Total IFRN · ref. ${totRef}</td><td class="now">${totNow} · ${pct(totNow,totRef)} da referência</td>${C.map(p=>{const t=UALL.reduce((a,u)=>a+info(u,p).tot,0);return `<td>${t} · ${pct(t,totRef)} da referência</td>`}).join("")}</tr>`;
     if(!shown)h+=`<tr><td colspan="${C.length+2}" class="muted" style="text-align:center;padding:20px">As propostas marcadas distribuem as vagas da mesma forma em todas as unidades.</td></tr>`;
     h+=`</tbody></table></div></div>`;
     return h;
@@ -611,7 +617,7 @@ function viewProntas(){
   <div class="cbars">${IU.map(({u,i})=>{const now=i.occT+i.vaT;return `<div class="cbr"><div class="cbn">${esc(u.nome)}</div><div class="cbt"><i style="width:${now/mx*100}%;background:var(--occ)"></i>${i.noT?`<i style="width:${i.noT/mx*100}%;background:var(--accent)"></i>`:""}<s style="left:calc(${i.refT/mx*100}% - 1px)"></s>${i.meta!==null?`<u style="left:${i.meta/mx*100}%"></u>`:""}</div><div class="cbv">${now} → <b>${i.tot}</b> / ${i.refT}</div></div>`}).join("")}</div>`;
   h+=`<div class="ccards">${IU.map(({u,i})=>{const a=atual(i);const st=stOf(i);const row=(lab,r,at,nv,ne)=>`<tr><th>${lab}</th><td>${r}</td><td>${at}</td><td class="nv">${nv?"+"+nv:"–"}</td><td><b>${ne}</b></td><td class="${ne-r<0?"neg":""}">${ne-r>0?"+":""}${ne-r}</td></tr>`;
     return `<article class="ccard"><div class="cch"><div><b>${esc(u.nome)}</b><div class="muted">${esc(tipOf(u)?.nome||"Sem tipologia")}</div></div><span class="chip ${st[0]}">${st[1]}</span></div>
-    <div class="ccbig"><div><span>Atual</span><b>${i.occT+i.vaT}</b></div><div class="arr" aria-hidden="true">→</div><div><span>Nova</span><b>${i.tot}</b></div><div><span>Referência</span><b>${i.refT}</b></div></div>
+    <div class="ccbig"><div><span>Atual</span><b>${i.occT+i.vaT}</b><em class="pc">${pct(i.occT+i.vaT,i.refT)} da ref.</em></div><div class="arr" aria-hidden="true">→</div><div><span>Nova</span><b>${i.tot}</b><em class="pc">${pct(i.tot,i.refT)} da ref.</em></div><div><span>Referência</span><b>${i.refT}</b></div></div>
     <table class="cct"><thead><tr><th></th><th>Ref.</th><th>Atual</th><th>Novas</th><th>Nova</th><th>Dif. ref.</th></tr></thead><tbody>${LV.map(l=>row(`<span class="lvdot lv-${l}">${l}</span>`,i.ref[l],a[l],i.no[l],i.prev[l])).join("")}${i.ab?`<tr><th>s/ nível</th><td>–</td><td>${i.ab}</td><td>–</td><td>${i.ab}</td><td></td></tr>`:""}${row("Total",i.refT,i.occT+i.vaT,i.noT,i.tot)}</tbody></table></article>`}).join("")}</div></div>`;
   return h;
 }
@@ -1238,7 +1244,7 @@ render();
 
 <script>
 /* aviso de nova versão publicada */
-(function(){const BUILD="2026-12-01-0830";let shown=false;
+(function(){const BUILD="2026-12-01-1215";let shown=false;
 async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD){shown=true;const d=document.createElement("div");d.className="newver";d.innerHTML='Há uma versão nova do sistema. <button type="button">Atualizar agora</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,5000);})();
 </script>
