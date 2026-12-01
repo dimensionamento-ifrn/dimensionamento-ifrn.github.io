@@ -104,6 +104,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .btnl{font-weight:700;border-radius:999px;background:var(--soft-2);color:var(--fg);text-decoration:none;display:inline-block}
 select{font:inherit;font-weight:600;color:var(--fg);background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;max-width:560px}
 .sec.pick{margin:0 0 18px;padding:18px 24px}
+.note.att{border-left-color:var(--warn);background:var(--warn-bg);color:var(--fg);margin:0 0 6px}
 .hint{font-size:12.5px;color:var(--fg-3);margin:6px 0 0}
 .mvh{font-size:15px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
 .resp{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:-4px;white-space:pre-wrap;font-size:14px}
@@ -173,9 +174,10 @@ function movHTML(d,n){
   const m=d.mov;if(!m)return "";const fo=m.fora||[],aq=m.aqui||[];
   const tb=(rows,lab)=>rows.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Servidor</th><th>Cargo</th><th>${lab}</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.nome)}</b></td><td>${esc(x.cargo)}</td><td>${esc(UNOME(x.outra))}${x.setor?`<div class="nm">${esc(x.setor)}</div>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="nm" style="margin:0">Nenhum servidor nesta situação.</p>`;
   const quem=m.unidade==="RE"?"na Reitoria":"no campus";
-  return `<section class="sec"><div class="sh"><span class="n">${n}</span><h2>Servidores em exercício em outra unidade</h2></div>
-  <p class="lead">Os números acima contam a <b>lotação</b>. Aqui estão os servidores que são lotados ${quem}, mas trabalham em outra unidade, e os lotados em outras unidades que trabalham ${quem}.</p>
-  <h3 class="mvh">Lotados ${quem}, em exercício em outra unidade <span class="chip ${fo.length?"warn":"mute"}">${fo.length}</span></h3>${tb(fo,"Em exercício em")}
+  return `<section class="sec"><div class="sh"><span class="n">${n}</span><h2>Servidores em exercício em outra unidade ou órgão</h2></div>
+  <p class="lead">Servidores lotados ${quem} que estão em exercício em outra unidade ou órgão e servidores de outras unidades que estão em exercício ${quem}.</p>
+  <div class="note att"><b>Por que esta informação aparece aqui.</b> O dimensionamento considera exclusivamente a <b>lotação</b>, por isso estes servidores não alteram os números da seção anterior. Ainda assim, recomenda-se que a unidade analise esta relação, pois a movimentação de servidores faz parte do contexto do planejamento da sua força de trabalho e pode fundamentar as demandas e situações excepcionais apresentadas à comissão.</div>
+  <h3 class="mvh">Lotados ${quem}, em exercício em outra unidade ou órgão <span class="chip ${fo.length?"warn":"mute"}">${fo.length}</span></h3>${tb(fo,"Em exercício em")}
   <h3 class="mvh">Em exercício ${quem}, lotados em outra unidade <span class="chip ${aq.length?"ok":"mute"}">${aq.length}</span></h3>${tb(aq,"Lotado em")}
   <div class="note">Fonte: SUAP, servidores técnico-administrativos ativos (01/12/2026). O local de exercício é o setor SUAP do servidor; cessões e requisições a outros órgãos aparecem como “Outro órgão”.</div></section>`;
 }
