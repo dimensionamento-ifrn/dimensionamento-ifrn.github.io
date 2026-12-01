@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Consulta aos Gestores – Dimensionamento TAE</title>
+<meta name="description" content="Dimensionamento da força de trabalho TAE do IFRN: situação atual da unidade e registro de demandas para a comissão de distribuição dos cargos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Open+Sans:wght@400;800&display=swap">
+<style>
+:root{--bg:#eef3ee;--surface:#ffffff;--soft:#f5f8f4;--soft-2:#e7eee6;--line:#dfe7de;--fg:#17231b;--fg-2:#4b5b50;--fg-3:#7b887e;--accent:#1b8a4c;--accent-fg:#ffffff;--accent-soft:#dcefe2;--accent-ink:#11613a;--hero:#11613a;--hero-fg:#f2f8f3;--hero-2:#cfe9d8;--ok:#1d8a3a;--ok-bg:#e1f3e5;--warn:#9a6400;--warn-bg:#fbefd6;--bad:#c03a3a;--bad-bg:#fbe4e4;--lv-c:#8b6be0;--lv-d:#3479e0;--lv-e:#16a58a;--shadow:0 1px 2px rgba(23,35,27,.05),0 6px 22px rgba(23,35,27,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101512;--surface:#18201a;--soft:#1e2720;--soft-2:#26312a;--line:#2b362e;--fg:#e7eee8;--fg-2:#b0bdb3;--fg-3:#7d8a80;--accent:#4fca84;--accent-fg:#0b1a10;--accent-soft:#1d3527;--accent-ink:#8fe0b0;--hero:#123b25;--hero-fg:#eaf6ee;--hero-2:#a9d9bb;--ok:#62d283;--ok-bg:#1b3323;--warn:#f0c062;--warn-bg:#382d16;--bad:#f28c8c;--bad-bg:#3c1f1f;--lv-c:#a993f2;--lv-d:#649cf2;--lv-e:#3fcfb0;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.25);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101512;--surface:#18201a;--soft:#1e2720;--soft-2:#26312a;--line:#2b362e;--fg:#e7eee8;--fg-2:#b0bdb3;--fg-3:#7d8a80;--accent:#4fca84;--accent-fg:#0b1a10;--accent-soft:#1d3527;--accent-ink:#8fe0b0;--hero:#123b25;--hero-fg:#eaf6ee;--hero-2:#a9d9bb;--ok:#62d283;--ok-bg:#1b3323;--warn:#f0c062;--warn-bg:#382d16;--bad:#f28c8c;--bad-bg:#3c1f1f;--lv-c:#a993f2;--lv-d:#649cf2;--lv-e:#3fcfb0;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 22px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.ifrn{display:flex;align-items:center;gap:10px}
+.ifsym{height:46px;width:auto}
+.ifname{display:flex;flex-direction:column;line-height:1.08;font-family:"Open Sans",Inter,system-ui,sans-serif}
+.ifname b{font-size:15px;font-weight:800;letter-spacing:.01em}
+.ifname span{font-size:13px;color:var(--fg-2)}
+.bdiv{width:1px;align-self:stretch;min-height:40px;background:var(--line)}
+.org{display:flex;flex-direction:column}
+.org b{font-size:14px;font-weight:800}
+.org span{font-size:12px;color:var(--fg-2)}
+.hero{background:var(--hero);color:var(--hero-fg);border-radius:28px;padding:34px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:20px 32px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero .ey{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-2)}
+.hero h1{font-size:clamp(26px,4.2vw,40px);line-height:1.08;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:0;color:var(--hero-2);max-width:60ch}
+.hero .unit{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:16px 20px;min-width:220px}
+.hero .unit span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-2);font-weight:700}
+.hero .unit b{display:block;font-size:20px;line-height:1.2;margin-top:4px}
+.hero .unit em{display:block;font-style:normal;font-size:13px;color:var(--hero-2);margin-top:4px}
+.sec{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:26px 28px;margin-top:18px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sh .n{width:30px;height:30px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;display:grid;place-items:center;flex:none;font-size:14px;align-self:center}
+.sec h2{font-size:21px;margin:0;letter-spacing:-.01em}
+.lead{color:var(--fg-2);margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--soft);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.kpi span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3)}
+.kpi b{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.kpi em{font-style:normal;font-size:13px;color:var(--fg-2)}
+.kpi.neg b{color:var(--bad)}.kpi.pos b{color:var(--ok)}
+.meter{height:12px;border-radius:999px;background:var(--soft-2);overflow:hidden;margin-top:16px;display:flex}
+.meter i{display:block;height:100%;background:var(--accent)}
+.meter i.va{background:repeating-linear-gradient(45deg,var(--accent),var(--accent) 4px,var(--accent-soft) 4px,var(--accent-soft) 8px)}
+.mlab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--fg-2);margin-top:6px;gap:10px;flex-wrap:wrap}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.lv{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.lvh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dot{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px;flex:none}
+.dot.C{background:var(--lv-c)}.dot.D{background:var(--lv-d)}.dot.E{background:var(--lv-e)}
+.lvh b{font-size:15px}.lvh div span{font-size:12px;color:var(--fg-3)}
+.lvr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.lvr div{background:var(--soft);border-radius:12px;padding:8px 4px}
+.lvr small{display:block;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.lvr strong{font-size:20px;font-weight:800}
+.lvr .neg{color:var(--bad)}.lvr .pos{color:var(--ok)}
+.lvn{font-size:12.5px;color:var(--fg-2);margin-top:8px;min-height:1em}
+.note{background:var(--soft);border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 16px;color:var(--fg-2);font-size:13.5px;margin-top:16px}
+label.f{display:block;font-weight:700;margin:16px 0 6px}
+label.f small{display:block;font-weight:400;color:var(--fg-2);font-size:13px;margin-top:2px}
+textarea,input[type=text],input[type=number],input[type=password]{width:100%;font:inherit;color:var(--fg);background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--accent);background:var(--surface)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnt{font-size:12px;color:var(--fg-3);text-align:right;margin-top:4px}
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.need{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.need label{flex:1;font-weight:700;font-size:14px}
+.need input{width:90px;text-align:center;font-weight:800;font-size:18px;padding:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3);font-weight:700;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.num{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.me td{background:var(--accent-soft)}
+.tbl tr.me td:first-child{border-radius:12px 0 0 12px}.tbl tr.me td:last-child{border-radius:0 12px 12px 0}
+.tbl tr.sep td{color:var(--fg-3);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding-top:16px}
+.tbl tr.tot td{font-weight:800;border-bottom:none;border-top:1.5px solid var(--line)}
+.bar{height:8px;border-radius:999px;background:var(--soft-2);min-width:80px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.sig{font-weight:800}.nm{color:var(--fg-2);font-size:13px}
+.scroll{overflow-x:auto}
+.acts{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:22px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--soft-2);color:var(--fg)}
+button.pri{background:var(--accent);color:var(--accent-fg)}
+button.ghost{background:transparent;border:1.5px solid var(--line)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+.st{font-size:13px;color:var(--fg-2);margin-right:auto}
+.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.mute{background:var(--soft-2);color:var(--fg-2)}.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.done{background:var(--ok-bg);color:var(--ok);border-radius:16px;padding:14px 18px;font-weight:700;margin-top:16px}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:16px;padding:14px 18px;font-weight:700;margin-top:16px}
+.foot{text-align:center;color:var(--fg-3);font-size:12.5px;margin-top:28px}
+.center{max-width:520px;margin:40px auto;text-align:center}
+.plist{display:grid;gap:10px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 16px}
+.prow .pn b{display:block}.prow .pn span{font-size:12.5px;color:var(--fg-2)}
+.prow button{padding:8px 14px;font-size:13px}
+.resp{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:-4px;white-space:pre-wrap;font-size:14px}
+.resp h4{margin:10px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3)}
+.resp h4:first-child{margin-top:0}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding:26px 22px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.lvls,.needs{grid-template-columns:1fr}.two{grid-template-columns:1fr}.sec{padding:20px 18px}.prow{grid-template-columns:1fr}.hide-m{display:none}.bdiv{display:none}.top{gap:10px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="ifrn" role="img" aria-label="Instituto Federal do Rio Grande do Norte"><svg class="ifsym" viewBox="0 0 41.1 55.6" aria-hidden="true"><circle cx="6.6" cy="6.6" r="6.6" fill="#c90c0f"/><rect x="14.5" y="0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29" y="0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0" y="29" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="29" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29" y="29" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/></svg><div class="ifname"><b>INSTITUTO FEDERAL</b><span>Rio Grande do Norte</span></div></div>
+    <div class="bdiv" aria-hidden="true"></div>
+    <div class="org"><b>DIDEPE · DIGPE</b><span>Diretoria de Desenvolvimento de Pessoal</span></div>
+  </header>
+  <main id="app"><div class="center"><p>Carregando…</p></div></main>
+  <p class="foot">Dimensionamento da força de trabalho TAE · IFRN · Dúvidas: didepe@ifrn.edu.br</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SB_URL="https://oagqaozbjgawnivdhdqv.supabase.co",SB_KEY="sb_publishable_Kqcp8ui6OTIFFL1LBSvirQ_OO-SQzbV",LOGIN="acesso@dimensionamento-ifrn.app";
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=s=>document.querySelector(s);const app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LV=["C","D","E"];const sum=o=>LV.reduce((a,l)=>a+(+o?.[l]||0),0);
+const pct=(x,r)=>r?Math.round(x/r*100)+"%":"–";
+const fmtD=d=>d?new Date(d).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"";
+const qs=new URLSearchParams(location.search);const TOKEN=(qs.get("c")||"").trim();
+let F=null,saveT=null,saving=false;
+
+function heroHTML(title,sub,unitLab,unitName,unitSub){
+  return `<section class="hero"><div><div class="ey">Dimensionamento da força de trabalho TAE</div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>
+  <div class="unit"><span>${esc(unitLab)}</span><b>${esc(unitName)}</b><em>${esc(unitSub)}</em></div></section>`;
+}
+function situacaoHTML(d,titulo){
+  const u=d.unidade,t=d.tipologia,va=d.vagas||{C:0,D:0,E:0};
+  const lot=sum(u.ocup)+(u.ab||0),ref=sum(t.ref),vat=sum(va),dif=lot-ref,difV=lot+vat-ref;
+  const kv=(lab,val,sub,cls)=>`<div class="kpi ${cls||""}"><span>${lab}</span><b>${val}</b><em>${sub}</em></div>`;
+  const w1=Math.min(100,lot/Math.max(ref,lot+vat,1)*100),w2=Math.min(100-w1,vat/Math.max(ref,lot+vat,1)*100);
+  let h=`<section class="sec"><div class="sh"><span class="n">1</span><h2>${esc(titulo)}</h2></div>
+  <p class="lead">Servidores técnico-administrativos lotados na unidade comparados ao quadro de referência da tipologia <b>${esc(t.nome)}</b>.</p>
+  <div class="kpis">${kv("Servidores lotados",lot,u.ab?`inclui ${u.ab} dos níveis A e B`:"total da unidade")}${kv("Referência",ref,"quadro da tipologia")}${kv(dif<0?"Faltam":"Acima da referência",dif<0?-dif:"+"+dif,dif<0?"para atingir a tipologia":dif===0?"tipologia completa":"servidores além do quadro",dif<0?"neg":"pos")}${kv("Atendimento",pct(lot,ref),"da referência da tipologia")}</div>
+  <div class="meter" role="img" aria-label="${lot} lotados${vat?` e ${vat} vagas já existentes`:""} de ${ref} da referência"><i style="width:${w1}%"></i>${vat?`<i class="va" style="width:${w2}%"></i>`:""}</div>
+  <div class="mlab"><span>${lot} lotados${vat?` + ${vat} vaga${vat>1?"s":""} já existente${vat>1?"s":""}`:""}</span><span>referência ${ref}</span></div>
+  <div class="lvls">${LV.map(l=>{const o=+u.ocup[l]||0,r=+t.ref[l]||0,v=+va[l]||0,f=o-r;return `<div class="lv"><div class="lvh"><span class="dot ${l}" aria-hidden="true">${l}</span><div><b>Nível ${l}</b><span style="display:block">${pct(o,r)} da referência</span></div></div>
+  <div class="lvr"><div><small>Lotados</small><strong>${o}</strong></div><div><small>Referência</small><strong>${r}</strong></div><div><small>${f<0?"Faltam":"Saldo"}</small><strong class="${f<0?"neg":f>0?"pos":""}">${f<0?-f:f>0?"+"+f:"0"}</strong></div></div>
+  <div class="lvn">${v?`${v} vaga${v>1?"s":""} já existente${v>1?"s":""} (código alocado, ainda não provido)`:"&nbsp;"}</div></div>`}).join("")}</div>`;
+  if(vat)h+=`<div class="note">Considerando ${vat>1?"as":"a"} <b>${vat}</b> vaga${vat>1?"s":""} já existente${vat>1?"s":""} na unidade, a situação passa a ${difV<0?`<b>faltam ${-difV}</b>`:difV===0?"<b>tipologia completa</b>":`<b>+${difV}</b> acima da referência`} (${pct(lot+vat,ref)} da referência).</div>`;
+  h+=`<div class="note">Fonte: ${esc(d.fonte||"SUAP/SIAPE")}. Os quantitativos consideram a <b>lotação</b> do servidor, e não o exercício.</div></section>`;
+  return h;
+}
+function setoresHTML(d){
+  const c=d.reitoria;if(!c)return "";const T=c.total||1;const mx=Math.max(...c.setores.map(s=>s.n),1);
+  const row=s=>`<tr class="${s.sigla===d.ref?"me":""}"><td><span class="sig">${esc(s.sigla)}</span><div class="nm">${esc(s.nome)}</div></td><td class="num">${s.n}</td><td class="num">${pct(s.n,T)}</td><td style="width:32%"><div class="bar"><i style="width:${s.n/mx*100}%"></i></div></td></tr>`;
+  const st=c.setores.reduce((a,s)=>a+s.n,0);
+  return `<section class="sec"><div class="sh"><span class="n">2</span><h2>Servidores nos setores sistêmicos da Reitoria</h2></div>
+  <p class="lead">Não há parâmetro de quantidade de servidores por setor da Reitoria. Por isso, o quadro mostra quanto cada setor representa do total de servidores TAE lotados na Reitoria (<b>${T}</b>).</p>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Setor</th><th style="text-align:right">Servidores</th><th style="text-align:right">% da Reitoria</th><th class="hide-m"></th></tr></thead><tbody>
+  ${c.setores.map(row).join("")}
+  <tr class="tot"><td>Setores sistêmicos</td><td class="num">${st}</td><td class="num">${pct(st,T)}</td><td class="hide-m"></td></tr>
+  <tr class="sep"><td colspan="4">Demais lotados na Reitoria</td></tr>
+  ${c.outros.map(row).join("")}
+  <tr class="tot"><td>Total lotado na Reitoria</td><td class="num">${T}</td><td class="num">100%</td><td class="hide-m"></td></tr></tbody></table></div>
+  <div class="note">Fonte: ${esc(c.fonte)}. Cada servidor é contado no setor sistêmico ao qual seu setor SUAP está vinculado, incluindo as coordenações e diretorias subordinadas.</div></section>`;
+}
+function respondenteHTML(r){
+  return `<div class="two"><div><label class="f" for="fNome">Responsável pelo preenchimento</label><input type="text" id="fNome" maxlength="200" autocomplete="name" value="${esc(r?.respondente||"")}"></div><div><label class="f" for="fFunc">Cargo ou função</label><input type="text" id="fFunc" maxlength="200" value="${esc(r?.funcao||"")}"></div></div>`;
+}
+function actsHTML(r){
+  const st=r?.situacao==="enviado"?`<span class="chip ok">Enviado em ${fmtD(r.enviado_em)}</span>`:r?`<span class="chip mute">Rascunho salvo ${fmtD(r.atualizado_em)}</span>`:`<span class="chip mute">Ainda não salvo</span>`;
+  return `<div class="acts"><span class="st" id="stat">${st}</span><button class="ghost" id="bSave">Salvar rascunho</button><button class="pri" id="bSend">${r?.situacao==="enviado"?"Reenviar com alterações":"Enviar à comissão"}</button></div><div id="msg" role="status" aria-live="polite"></div>`;
+}
+function render(){
+  const d=F,r=d.resposta,v=r?.dados||{};
+  if(d.tipo==="campus"){
+    app.innerHTML=heroHTML("Consulta aos Diretores-Gerais","Confira a situação atual da força de trabalho do seu campus e registre demandas ou situações excepcionais que a comissão deve considerar na proposta de distribuição dos cargos de Técnico em Educação e de Analista em Educação.","Unidade",d.nome,d.tipologia.nome)
+    +situacaoHTML(d,"Situação atual da força de trabalho")
+    +`<section class="sec"><div class="sh"><span class="n">2</span><h2>Demandas e situações excepcionais</h2></div>
+    <p class="lead">Use este espaço para apresentar à comissão o que os números não mostram: setores descobertos, ofertas educativas com necessidade específica, afastamentos e cessões que afetam a unidade, cargos prioritários e outras situações excepcionais.</p>
+    <label class="f" for="fDem">Demandas e situações excepcionais<small>Descreva cada situação e, se possível, o impacto para a unidade.</small></label><textarea id="fDem" maxlength="8000" style="min-height:220px">${esc(v.demandas||"")}</textarea><div class="cnt" data-for="fDem"></div>
+    <label class="f" for="fCar">Cargos prioritários para a unidade<small>Opcional. Indique os cargos que mais fazem falta, em ordem de prioridade.</small></label><textarea id="fCar" maxlength="3000" style="min-height:110px">${esc(v.cargos||"")}</textarea>
+    ${respondenteHTML(r)}${actsHTML(r)}</section>`;
+  }else{
+    app.innerHTML=heroHTML("Consulta aos setores sistêmicos da Reitoria","Confira a situação da força de trabalho da Reitoria e a participação do seu setor no total de servidores, e registre a necessidade de servidores para a comissão de distribuição dos cargos.","Setor",d.nome,"Reitoria")
+    +situacaoHTML(d,"Situação atual da Reitoria")
+    +setoresHTML(d)
+    +`<section class="sec"><div class="sh"><span class="n">3</span><h2>Necessidade de servidores do setor</h2></div>
+    <p class="lead">Informe quantos servidores a mais o setor precisaria, por nível de classificação, e justifique. Os níveis seguem o PCCTAE: C (fundamental/médio), D (médio/técnico) e E (superior).</p>
+    <div class="needs">${LV.map(l=>`<div class="need"><span class="dot ${l}" aria-hidden="true">${l}</span><label for="fN${l}">Nível ${l}</label><input type="number" id="fN${l}" min="0" max="99" step="1" inputmode="numeric" value="${v.necessidade?.[l]??""}" placeholder="0"></div>`).join("")}</div>
+    <label class="f" for="fCar">Cargos necessários<small>Quais cargos e para quais coordenações ou atividades.</small></label><textarea id="fCar" maxlength="4000" style="min-height:120px">${esc(v.cargos||"")}</textarea>
+    <label class="f" for="fJus">Justificativa<small>Atividades descobertas, aumento de demanda, novas atribuições sistêmicas, apoio prestado aos campi.</small></label><textarea id="fJus" maxlength="8000">${esc(v.justificativa||"")}</textarea><div class="cnt" data-for="fJus"></div>
+    <label class="f" for="fDem">Situações excepcionais<small>Opcional. Colaborações, cessões, afastamentos ou outras situações que a comissão deve considerar.</small></label><textarea id="fDem" maxlength="6000" style="min-height:110px">${esc(v.demandas||"")}</textarea>
+    ${respondenteHTML(r)}${actsHTML(r)}</section>`;
+  }
+  app.querySelectorAll("textarea,input").forEach(el=>el.addEventListener("input",()=>{counts();clearTimeout(saveT);saveT=setTimeout(()=>save(false,true),2500)}));
+  $("#bSave").onclick=()=>save(false);$("#bSend").onclick=()=>save(true);counts();
+}
+function counts(){document.querySelectorAll(".cnt").forEach(c=>{const t=document.getElementById(c.dataset.for);c.textContent=`${t.value.length} de ${t.maxLength} caracteres`})}
+function collect(){
+  const g=id=>document.getElementById(id)?.value.trim()||"";
+  const d={demandas:g("fDem"),cargos:g("fCar")};
+  if(F.tipo==="setor"){d.justificativa=g("fJus");d.necessidade={};LV.forEach(l=>{const x=parseInt(g("fN"+l),10);d.necessidade[l]=isNaN(x)||x<0?0:Math.min(99,x)})}
+  return d;
+}
+async function save(enviar,auto){
+  if(saving)return;const msg=$("#msg");const d=collect();
+  if(enviar){
+    const vazio=F.tipo==="campus"?!d.demandas&&!d.cargos:!d.justificativa&&!d.cargos&&!sum(d.necessidade);
+    if(!g2("fNome")){msg.innerHTML=`<div class="err">Informe o responsável pelo preenchimento antes de enviar.</div>`;$("#fNome").focus();return}
+    if(vazio){msg.innerHTML=`<div class="err">${F.tipo==="campus"?"Preencha as demandas ou os cargos prioritários antes de enviar.":"Informe a necessidade, os cargos ou a justificativa antes de enviar."}</div>`;return}
+  }
+  saving=true;$("#bSave").disabled=$("#bSend").disabled=true;$("#stat").innerHTML=`<span class="chip mute">Salvando…</span>`;
+  const {data,error}=await sb.rpc("form_save",{p_token:TOKEN,p_respondente:g2("fNome"),p_funcao:g2("fFunc"),p_dados:d,p_enviar:!!enviar});
+  saving=false;$("#bSave").disabled=$("#bSend").disabled=false;
+  if(error||data?.erro){$("#stat").innerHTML=`<span class="chip bad">Não foi possível salvar</span>`;msg.innerHTML=`<div class="err">Não foi possível salvar agora. Verifique a conexão e tente de novo.${error?" ("+esc(error.message)+")":""}</div>`;return}
+  const prev=F.resposta||{};F.resposta={respondente:g2("fNome"),funcao:g2("fFunc"),dados:d,situacao:enviar?"enviado":(prev.situacao||"rascunho"),enviado_em:enviar?data.atualizado_em:prev.enviado_em,atualizado_em:data.atualizado_em};
+  $("#stat").innerHTML=F.resposta.situacao==="enviado"?`<span class="chip ok">Enviado em ${fmtD(F.resposta.enviado_em)}</span>${enviar?"":` <span class="chip mute">alterações salvas ${fmtD(data.atualizado_em)}</span>`}`:`<span class="chip mute">Rascunho salvo ${fmtD(data.atualizado_em)}</span>`;
+  if(enviar){$("#bSend").textContent="Reenviar com alterações";msg.innerHTML=`<div class="done">Resposta enviada à comissão. Você pode voltar a este link e reenviar com alterações até o encerramento da consulta.</div>`}
+  else if(!auto)msg.innerHTML="";
+}
+const g2=id=>document.getElementById(id)?.value.trim()||"";
+
+/* ---------- painel da DIDEPE ---------- */
+async function painel(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){
+    app.innerHTML=`<section class="sec center" style="text-align:left"><div class="sh"><h2>Painel de respostas</h2></div><p class="lead">Acesso restrito à DIDEPE e à comissão. Use a mesma senha do sistema de dimensionamento.</p><form id="lf"><label class="f" for="pw">Senha</label><input type="password" id="pw" inputmode="numeric" autocomplete="current-password" required><div class="acts"><button class="pri" type="submit">Entrar</button></div><div id="lm" role="status"></div></form></section>`;
+    $("#lf").onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:LOGIN,password:$("#pw").value});if(error){$("#lm").innerHTML=`<div class="err">Senha incorreta.</div>`;return}painel()};return;
+  }
+  const [{data:L,error:e1},{data:R,error:e2}]=await Promise.all([sb.from("form_links").select("*").order("nome"),sb.from("form_respostas").select("*")]);
+  if(e1||e2){app.innerHTML=`<div class="err">Não foi possível carregar as respostas.</div>`;return}
+  const RM=Object.fromEntries((R||[]).map(r=>[r.token,r]));const base=location.origin+location.pathname;
+  const grp=(tipo,tit)=>{const ls=L.filter(l=>l.tipo===tipo);const env=ls.filter(l=>RM[l.token]?.situacao==="enviado").length;
+    return `<section class="sec"><div class="sh"><h2>${tit}</h2><span class="chip ${env===ls.length?"ok":"mute"}">${env} de ${ls.length} enviadas</span></div><div class="plist">${ls.map(l=>{const r=RM[l.token];const st=r?.situacao==="enviado"?`<span class="chip ok">Enviado ${fmtD(r.enviado_em)}</span>`:r?`<span class="chip warn">Rascunho ${fmtD(r.atualizado_em)}</span>`:`<span class="chip mute">Sem resposta</span>`;
+      return `<div class="prow"><div class="pn"><b>${esc(l.nome)}</b><span>${r?.respondente?esc(r.respondente)+(r.funcao?" · "+esc(r.funcao):""):"–"}</span></div>${st}<div style="display:flex;gap:6px"><button data-copy="${esc(base+"?c="+l.token)}">Copiar link</button>${r?`<button class="ghost" data-ver="${esc(l.token)}">Ver</button>`:""}</div></div><div id="v-${esc(l.token)}" hidden></div>`}).join("")}</div></section>`};
+  app.innerHTML=heroHTML("Painel de respostas","Links individuais para envio aos gestores e acompanhamento das respostas. Cada link dá acesso apenas ao formulário da respectiva unidade ou setor.","Consulta","Gestores do IFRN",`${(R||[]).filter(r=>r.situacao==="enviado").length} respostas enviadas`)
+   +`<div class="acts"><button class="ghost" id="bCsv">Baixar respostas (CSV)</button><button class="ghost" id="bOut">Sair</button></div>`+grp("campus","Campi")+grp("setor","Setores sistêmicos da Reitoria");
+  app.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copiado"}catch{prompt("Copie o link:",b.dataset.copy)}setTimeout(()=>b.textContent="Copiar link",1600)});
+  app.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{const box=document.getElementById("v-"+b.dataset.ver);if(!box.hidden){box.hidden=true;return}const r=RM[b.dataset.ver],v=r.dados||{};
+    box.innerHTML=`<div class="resp">${r.tipo==="setor"?`<h4>Necessidade</h4>${LV.map(l=>`Nível ${l}: ${v.necessidade?.[l]||0}`).join(" · ")}<h4>Cargos necessários</h4>${esc(v.cargos||"–")}<h4>Justificativa</h4>${esc(v.justificativa||"–")}<h4>Situações excepcionais</h4>${esc(v.demandas||"–")}`:`<h4>Demandas e situações excepcionais</h4>${esc(v.demandas||"–")}<h4>Cargos prioritários</h4>${esc(v.cargos||"–")}`}</div>`;box.hidden=false});
+  $("#bOut").onclick=async()=>{await sb.auth.signOut();painel()};
+  $("#bCsv").onclick=()=>{const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';const rows=[["Tipo","Unidade/Setor","Situação","Enviado em","Responsável","Função","Necessidade C","Necessidade D","Necessidade E","Demandas/Situações excepcionais","Cargos","Justificativa","Link"]];
+    L.forEach(l=>{const r=RM[l.token],v=r?.dados||{};rows.push([l.tipo==="campus"?"Campus":"Setor da Reitoria",l.nome,r?.situacao||"sem resposta",fmtD(r?.enviado_em),r?.respondente,r?.funcao,v.necessidade?.C??"",v.necessidade?.D??"",v.necessidade?.E??"",v.demandas,v.cargos,v.justificativa,base+"?c="+l.token])});
+    const blob=new Blob(["﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="respostas-consulta-gestores.csv";a.click()};
+}
+
+/* ---------- início ---------- */
+(async()=>{
+  if(qs.has("painel")){painel();return}
+  if(!TOKEN){app.innerHTML=heroHTML("Consulta aos gestores","Este formulário é acessado por um link individual, enviado pela DIDEPE a cada Diretor-Geral de campus e a cada dirigente de setor sistêmico da Reitoria.","Acesso","Link individual","Solicite à DIDEPE");return}
+  const {data,error}=await sb.rpc("form_get",{p_token:TOKEN});
+  if(error||!data||data.erro){app.innerHTML=heroHTML("Link não encontrado","Confira se o endereço foi copiado inteiro. Se o problema continuar, solicite um novo link à DIDEPE pelo e-mail didepe@ifrn.edu.br.","Acesso","Link inválido","");return}
+  F=data;document.title=`${data.nome} – Consulta aos gestores`;render();
+})();
+</script>
+</body>
+</html>
