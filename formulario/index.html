@@ -105,6 +105,14 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 select{font:inherit;font-weight:600;color:var(--fg);background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;max-width:560px}
 .sec.pick{margin:0 0 18px;padding:18px 24px}
 .note.att{border-left-color:var(--warn);background:var(--warn-bg);color:var(--fg);margin:0 0 6px}
+.eqs{display:grid;gap:8px;margin-top:16px}
+.eq{border:1.5px solid var(--line);border-radius:14px;padding:0 14px;background:var(--surface)}
+.eq[open]{padding-bottom:10px}
+.eq summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;list-style:none}
+.eq summary::-webkit-details-marker{display:none}
+.eq summary::before{content:"▸";color:var(--fg-3);transition:transform .15s}
+.eq[open] summary::before{transform:rotate(90deg)}
+.eq summary .nm{flex:1;min-width:0}
 .hint{font-size:12.5px;color:var(--fg-3);margin:6px 0 0}
 .mvh{font-size:15px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
 .resp{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:-4px;white-space:pre-wrap;font-size:14px}
@@ -171,15 +179,26 @@ function setoresHTML(d){
 }
 const UNOME=c=>c==="RE"?"Reitoria":c==="OUTRO"?"Outro órgão":(UNITS.find(u=>u.ref===c)?.nome||c).replace(/^Campus /,"");
 function movHTML(d,n){
-  const m=d.mov;if(!m)return "";const fo=m.fora||[],aq=m.aqui||[];
+  const m=d.mov;if(!m)return "";const fo=m.fora||[],aq=m.aqui||[],soF=m.aqui==null;
   const tb=(rows,lab)=>rows.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Servidor</th><th>Cargo</th><th>${lab}</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.nome)}</b></td><td>${esc(x.cargo)}</td><td>${esc(UNOME(x.outra))}${x.setor?`<div class="nm">${esc(x.setor)}</div>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="nm" style="margin:0">Nenhum servidor nesta situação.</p>`;
   const quem=m.unidade==="RE"?"na Reitoria":"no campus";
   return `<section class="sec"><div class="sh"><span class="n">${n}</span><h2>Servidores em exercício em outra unidade ou órgão</h2></div>
-  <p class="lead">Servidores lotados ${quem} que estão em exercício em outra unidade ou órgão e servidores de outras unidades que estão em exercício ${quem}.</p>
+  <p class="lead">${soF?"Todos os servidores lotados na Reitoria que estão em exercício em outra unidade ou órgão.":`Servidores lotados ${quem} que estão em exercício em outra unidade ou órgão e servidores de outras unidades que estão em exercício ${quem}.`}</p>
   <div class="note att"><b>Por que esta informação aparece aqui.</b> O dimensionamento considera exclusivamente a <b>lotação</b>, por isso estes servidores não alteram os números da seção anterior. Ainda assim, recomenda-se que a unidade analise esta relação, pois a movimentação de servidores faz parte do contexto do planejamento da sua força de trabalho e pode fundamentar as demandas e situações excepcionais apresentadas à comissão.</div>
   <h3 class="mvh">Lotados ${quem}, em exercício em outra unidade ou órgão <span class="chip ${fo.length?"warn":"mute"}">${fo.length}</span></h3>${tb(fo,"Em exercício em")}
-  <h3 class="mvh">Em exercício ${quem}, lotados em outra unidade <span class="chip ${aq.length?"ok":"mute"}">${aq.length}</span></h3>${tb(aq,"Lotado em")}
+  ${soF?"":`<h3 class="mvh">Em exercício ${quem}, lotados em outra unidade <span class="chip ${aq.length?"ok":"mute"}">${aq.length}</span></h3>${tb(aq,"Lotado em")}`}
   <div class="note">Fonte: SUAP, servidores técnico-administrativos ativos (01/12/2026). O local de exercício é o setor SUAP do servidor; cessões e requisições a outros órgãos aparecem como “Outro órgão”.</div></section>`;
+}
+function equipeHTML(d,n){
+  const E=d.equipe;if(!E||!(E.linhas||[]).length)return "";const L=E.linhas;const G=[];const idx={};
+  for(const x of L){if(!(x.setor in idx)){idx[x.setor]=G.length;G.push({setor:x.setor,nome:x.setor_nome,nivel:x.nivel,rows:[]})}G[idx[x.setor]].rows.push(x)}
+  const lotRE=L.filter(x=>x.lot==="RE").length,lotF=L.length-lotRE;
+  return `<section class="sec"><div class="sh"><span class="n">${n}</span><h2>Servidores em exercício no setor</h2></div>
+  <p class="lead">Servidores técnico-administrativos em exercício em <b>${esc(d.ref)}</b> e nos setores hierarquicamente subordinados, organizados por setor. Toque em um setor para ver a relação.</p>
+  <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><span>Em exercício</span><b>${L.length}</b><em>no setor e subordinados</em></div><div class="kpi"><span>Lotados na Reitoria</span><b>${lotRE}</b><em>contam no quadro do setor</em></div><div class="kpi"><span>Lotados em outra unidade</span><b>${lotF}</b><em>em exercício no setor</em></div></div>
+  <div class="eqs">${G.map(g=>`<details class="eq"><summary><span class="sig">${esc(g.setor)}</span><span class="nm">${esc(g.nome||"")}</span><span class="chip mute">${g.rows.length}</span></summary>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Servidor</th><th>Cargo</th><th>Lotação</th></tr></thead><tbody>${g.rows.map(x=>`<tr><td><b>${esc(x.nome)}</b></td><td>${esc(x.cargo)}</td><td>${x.lot==="RE"?"Reitoria":`<span class="chip warn">${esc(UNOME(x.lot))}</span>`}${x.situacao&&x.situacao!=="Ativo"?`<div class="nm">${esc(x.situacao)}</div>`:""}</td></tr>`).join("")}</tbody></table></div></details>`).join("")}</div>
+  <div class="note">Fonte: SUAP, ${esc(E.fonte||"")}. Servidores lotados em outras unidades aparecem na relação porque trabalham no setor, mas não entram na contagem por lotação.</div></section>`;
 }
 function respondenteHTML(r){
   const pre=!r&&F.chefe;
@@ -220,8 +239,9 @@ function render(){
     app.innerHTML=(UNITS.length?pickerHTML():"")+heroHTML("Consulta aos setores sistêmicos da Reitoria","Confira a situação da força de trabalho da Reitoria e a participação do seu setor no total de servidores, e registre a necessidade de servidores para a comissão de distribuição dos cargos.","Setor",d.nome,"Reitoria")
     +situacaoHTML(d,"Situação atual da Reitoria")
     +setoresHTML(d)
-    +movHTML(d,3)
-    +`<section class="sec"><div class="sh"><span class="n">${d.mov?4:3}</span><h2>Necessidade de servidores do setor</h2></div>
+    +equipeHTML(d,3)
+    +movHTML(d,d.equipe?.linhas?.length?4:3)
+    +`<section class="sec"><div class="sh"><span class="n">${3+(d.equipe?.linhas?.length?1:0)+(d.mov?1:0)}</span><h2>Necessidade de servidores do setor</h2></div>
     <p class="lead">Informe quantos servidores a mais o setor precisaria, por nível de classificação, e justifique. Os níveis seguem o PCCTAE: C (fundamental/médio), D (médio/técnico) e E (superior).</p>
     <div class="needs">${LV.map(l=>`<div class="need"><span class="dot ${l}" aria-hidden="true">${l}</span><label for="fN${l}">Nível ${l}</label><input type="number" id="fN${l}" min="0" max="99" step="1" inputmode="numeric" value="${v.necessidade?.[l]??""}" placeholder="0"></div>`).join("")}</div>
     <label class="f" for="fCar">Cargos necessários<small>Quais cargos e para quais coordenações ou atividades.</small></label><textarea id="fCar" maxlength="4000" style="min-height:120px">${esc(v.cargos||"")}</textarea>
