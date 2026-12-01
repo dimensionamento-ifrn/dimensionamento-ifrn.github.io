@@ -330,17 +330,19 @@ tr.sub.tot td{font-size:13px;font-weight:800;color:var(--fg);border-top:2px soli
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .login{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
 .lcard{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:30px 26px;width:min(380px,100%);display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
-.lcard .logo{margin:0 auto 6px}.lcard h1{font-size:22px;margin-bottom:8px}.lcard label{text-align:left;font-weight:600;color:var(--fg-2)}.lcard .pri{padding:11px 16px;font-size:15px}.lcard input{font-size:20px;letter-spacing:.3em;text-align:center;padding:12px;border-radius:14px;background:var(--soft);border:1.5px solid var(--line)}.lcard input:focus{border-color:var(--accent);outline:none}
+.lcard .logo{margin:0 auto 6px}.lcard h1{font-size:22px;margin-bottom:8px}.lcard label{text-align:left;font-weight:600;color:var(--fg-2)}.lcard .pri{padding:11px 16px;font-size:15px}.who{font-size:13px;font-weight:700;color:var(--fg-2)}
+.lcard input{font-size:18px;letter-spacing:.06em;text-align:center;padding:12px;border-radius:14px;background:var(--soft);border:1.5px solid var(--line)}.lcard input:focus{border-color:var(--accent);outline:none}
 </style>
 </head>
 <body>
 
 
-<section id="login" class="login" hidden><form id="loginForm" class="lcard" autocomplete="off"><div style="display:flex;justify-content:center;margin-bottom:10px"><div class="ifrn" role="img" aria-label="Instituto Federal do Rio Grande do Norte"><svg class="ifsym" viewBox="0 0 41.1 55.6" aria-hidden="true"><circle cx="6.6" cy="6.6" r="6.6" fill="#c90c0f"/><rect x="14.5" y="0.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29.0" y="0.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29.0" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/></svg><div class="ifname"><b>INSTITUTO FEDERAL</b><span>Rio Grande do Norte</span></div></div></div><h1>Dimensionamento TAE</h1><div class="eyebrow" style="margin-bottom:10px">DIGPE · DIDEPE</div><label for="pw" class="small">Senha de acesso</label><input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required><button class="pri" id="loginBtn" type="submit">Entrar</button><div id="loginMsg" class="muted" role="status"></div></form></section>
+<section id="login" class="login" hidden><form id="loginForm" class="lcard" autocomplete="off"><div style="display:flex;justify-content:center;margin-bottom:10px"><div class="ifrn" role="img" aria-label="Instituto Federal do Rio Grande do Norte"><svg class="ifsym" viewBox="0 0 41.1 55.6" aria-hidden="true"><circle cx="6.6" cy="6.6" r="6.6" fill="#c90c0f"/><rect x="14.5" y="0.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29.0" y="0.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29.0" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/></svg><div class="ifname"><b>INSTITUTO FEDERAL</b><span>Rio Grande do Norte</span></div></div></div><h1>Dimensionamento TAE</h1><div class="eyebrow" style="margin-bottom:10px">DIGPE · DIDEPE</div><label for="mat" class="small">Matrícula SIAPE</label><input id="mat" type="text" inputmode="numeric" autocomplete="username" maxlength="8" required><label for="pw" class="small">Senha</label><input id="pw" type="password" autocomplete="current-password" required><button class="pri" id="loginBtn" type="submit">Entrar</button><div id="loginMsg" class="muted" role="status"></div></form>
+<form id="pwForm" class="lcard" hidden><h1 id="pwTit">Crie uma nova senha</h1><div class="muted" id="pwSub" style="margin-bottom:6px">Este é o seu primeiro acesso. Defina uma senha pessoal para continuar.</div><label for="np1" class="small">Nova senha</label><input id="np1" type="password" autocomplete="new-password" minlength="8" required><label for="np2" class="small">Repita a nova senha</label><input id="np2" type="password" autocomplete="new-password" minlength="8" required><div class="muted" style="font-size:12.5px;text-align:left">Mínimo de 8 caracteres.</div><button class="pri" id="pwBtn" type="submit">Salvar nova senha</button><button class="ghost" id="pwCancel" type="button" hidden>Cancelar</button><div id="pwMsg" class="muted" role="status"></div></form></section>
 <div id="app" hidden><div class="wrap">
   <header class="top">
     <div class="brand" data-home="1" style="cursor:pointer"><div class="ifrn" role="img" aria-label="Instituto Federal do Rio Grande do Norte"><svg class="ifsym" viewBox="0 0 41.1 55.6" aria-hidden="true"><circle cx="6.6" cy="6.6" r="6.6" fill="#c90c0f"/><rect x="14.5" y="0.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29.0" y="0.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="14.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="29.0" y="29.0" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="0.0" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/><rect x="14.5" y="43.5" width="12.1" height="12.1" rx="1.2" fill="#359830"/></svg><div class="ifname"><b>INSTITUTO FEDERAL</b><span>Rio Grande do Norte</span></div></div><div class="bdiv" aria-hidden="true"></div><div class="btitle"><h1>Dimensionamento TAE</h1><div class="eyebrow">DIGPE · DIDEPE</div><div id="hdrMeta" hidden>Carregando dados…</div></div></div>
-    <div class="tools"><button id="btnPan" aria-pressed="false">Panorama do IFRN</button><button class="ghost" data-act="logout">Sair</button></div>
+    <div class="tools"><button id="btnPan" aria-pressed="false">Panorama do IFRN</button><span class="who" id="who"></span><button class="ghost" id="btnSenha" type="button">Alterar senha</button><button class="ghost" data-act="logout">Sair</button></div>
       <nav class="nav" role="tablist" id="tabs">
         <button role="tab" data-mod="home">Início</button>
         <button role="tab" data-mod="dim">Quantitativos</button>
@@ -376,11 +378,22 @@ const db={
 };
 let ready;const gate=new Promise(r=>ready=r);
 window.claude={use:async n=>{await gate;return n==="db"?db:null}};
-async function start(){const {data}=await sb.auth.getSession();if(data.session){document.getElementById("login").hidden=true;document.getElementById("app").hidden=false;ready()}else{document.getElementById("login").hidden=false;document.getElementById("pw").focus()}}
-document.getElementById("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=document.getElementById("loginBtn"),m=document.getElementById("loginMsg");b.disabled=true;m.textContent="Verificando…";
-  const {error}=await sb.auth.signInWithPassword({email:LOGIN,password:document.getElementById("pw").value});b.disabled=false;
-  if(error){m.textContent="Senha incorreta. Tente novamente.";document.getElementById("pw").select();return}
-  m.textContent="";document.getElementById("login").hidden=true;document.getElementById("app").hidden=false;ready()});
+const $id=x=>document.getElementById(x);let started=false;
+function showLogin(){$id("app").hidden=true;$id("login").hidden=false;$id("loginForm").hidden=false;$id("pwForm").hidden=true;$id("mat").focus()}
+function showPw(first){$id("app").hidden=true;$id("login").hidden=false;$id("loginForm").hidden=true;$id("pwForm").hidden=false;$id("pwTit").textContent=first?"Crie uma nova senha":"Alterar senha";$id("pwSub").textContent=first?"Este é o seu primeiro acesso. Defina uma senha pessoal para continuar.":"Defina a sua nova senha de acesso.";$id("pwCancel").hidden=first;$id("np1").value=$id("np2").value="";$id("pwMsg").textContent="";$id("np1").focus()}
+function enter(user){const md=user?.user_metadata||{};if(md.trocar_senha){showPw(true);return}$id("who").textContent=(md.nome||"").split(" ")[0]||"";$id("login").hidden=true;$id("app").hidden=false;if(!started){started=true;ready()}}
+async function start(){const {data}=await sb.auth.getSession();if(data.session)enter(data.session.user);else showLogin()}
+$id("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$id("loginBtn"),m=$id("loginMsg");const mat=$id("mat").value.replace(/\D/g,"");if(!mat){m.textContent="Informe a matrícula SIAPE.";return}b.disabled=true;m.textContent="Verificando…";
+  const {data,error}=await sb.auth.signInWithPassword({email:mat+"@dimensionamento-ifrn.app",password:$id("pw").value});b.disabled=false;
+  if(error){m.textContent="Matrícula ou senha incorreta.";$id("pw").select();return}
+  m.textContent="";$id("pw").value="";enter(data.user)});
+$id("pwForm").addEventListener("submit",async e=>{e.preventDefault();const a=$id("np1").value,c=$id("np2").value,m=$id("pwMsg");
+  if(a.length<8){m.textContent="A senha deve ter pelo menos 8 caracteres.";return}if(a!==c){m.textContent="As senhas não conferem.";return}
+  $id("pwBtn").disabled=true;m.textContent="Salvando…";const {data,error}=await sb.auth.updateUser({password:a,data:{trocar_senha:false}});$id("pwBtn").disabled=false;
+  if(error){m.textContent=/different|same/i.test(error.message)?"A nova senha deve ser diferente da atual.":"Não foi possível alterar a senha: "+error.message;return}
+  m.textContent="";enter(data.user)});
+$id("pwCancel").onclick=()=>{$id("login").hidden=true;$id("app").hidden=false};
+$id("btnSenha").onclick=()=>showPw(false);
 start();
 })();
 </script>
@@ -1244,7 +1257,7 @@ render();
 
 <script>
 /* aviso de nova versão publicada */
-(function(){const BUILD="2026-12-01-1215";let shown=false;
+(function(){const BUILD="2026-12-01-1510";let shown=false;
 async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD){shown=true;const d=document.createElement("div");d.className="newver";d.innerHTML='Há uma versão nova do sistema. <button type="button">Atualizar agora</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,5000);})();
 </script>
