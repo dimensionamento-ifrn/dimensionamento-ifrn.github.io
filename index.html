@@ -381,7 +381,7 @@ window.claude={use:async n=>{await gate;return n==="db"?db:null}};
 const $id=x=>document.getElementById(x);let started=false;
 function showLogin(){$id("app").hidden=true;$id("login").hidden=false;$id("loginForm").hidden=false;$id("pwForm").hidden=true;$id("mat").focus()}
 function showPw(first){$id("app").hidden=true;$id("login").hidden=false;$id("loginForm").hidden=true;$id("pwForm").hidden=false;$id("pwTit").textContent=first?"Crie uma nova senha":"Alterar senha";$id("pwSub").textContent=first?"Este é o seu primeiro acesso. Defina uma senha pessoal para continuar.":"Defina a sua nova senha de acesso.";$id("pwCancel").hidden=first;$id("np1").value=$id("np2").value="";$id("pwMsg").textContent="";$id("np1").focus()}
-function enter(user){const md=user?.user_metadata||{};if(md.trocar_senha){showPw(true);return}$id("who").textContent=(md.nome||"").split(" ")[0]||"";$id("login").hidden=true;$id("app").hidden=false;if(!started){started=true;ready()}}
+function enter(user){const md=user?.user_metadata||{};if((user?.app_metadata||{}).perfil==="painel"){sb.auth.signOut();showLogin();$id("loginMsg").textContent="Este usuário tem acesso apenas ao painel do formulário.";return}if(md.trocar_senha){showPw(true);return}$id("who").textContent=(md.nome||"").split(" ")[0]||"";$id("login").hidden=true;$id("app").hidden=false;if(!started){started=true;ready()}}
 async function start(){const {data}=await sb.auth.getSession();if(data.session)enter(data.session.user);else showLogin()}
 $id("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$id("loginBtn"),m=$id("loginMsg");const mat=$id("mat").value.replace(/\D/g,"");if(!mat){m.textContent="Informe a matrícula SIAPE.";return}b.disabled=true;m.textContent="Verificando…";
   const {data,error}=await sb.auth.signInWithPassword({email:mat+"@dimensionamento-ifrn.app",password:$id("pw").value});b.disabled=false;
@@ -1257,7 +1257,7 @@ render();
 
 <script>
 /* aviso de nova versão publicada */
-(function(){const BUILD="2026-12-01-1510";let shown=false;
+(function(){const BUILD="2026-12-03-2030";let shown=false;
 async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=t.match(/const BUILD="([^"]+)"/);if(m&&m[1]!==BUILD){shown=true;const d=document.createElement("div");d.className="newver";d.innerHTML='Há uma versão nova do sistema. <button type="button">Atualizar agora</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,5000);})();
 </script>
